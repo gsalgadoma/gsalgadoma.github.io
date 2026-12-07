@@ -1,7 +1,7 @@
 ---
 title: "Orientaciones técnicas para la rehabilitación en tiempos de pandemia COVID-19: Prevención síndrome post COVID"
 collection: publications
-category: manuals
+category: books
 permalink: /publication/2020-09-01-minsal-orientaciones-rehabilitacion-pandemia-post-covid
 excerpt: "Documento técnico del Ministerio de Salud de Chile que entrega lineamientos para organizar y ejecutar acciones de rehabilitación durante la pandemia por COVID-19, con foco en la prevención de secuelas y complicaciones (incluyendo ámbitos físicos, respiratorios, cognitivos, nutricionales, comunicación y deglución) y en la continuidad del cuidado en distintos niveles asistenciales."
 date: 2020-09-01

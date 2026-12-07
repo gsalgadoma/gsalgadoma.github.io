@@ -23,7 +23,7 @@ Speech-Language Pathologist with a Master's degree in Epidemiology. My career in
 
 ## Clinical and professional experience
 
-- **Instituto Nacional del Tórax:** critical care and inpatient rehabilitation; swallowing, airway care, sleep medicine and endoscopic swallowing assessment in collaboration with Otolaryngology.
+- **Instituto Nacional del Tórax (2015–April 2026):** critical care and inpatient rehabilitation; swallowing, airway care, sleep medicine and endoscopic swallowing assessment in collaboration with Otolaryngology.
 - **Hospital del Salvador, Neurology Service:** inpatient and outpatient care in swallowing, speech, language and cognition; cognitive neurology and memory clinic work.
 - **LANNEC:** cognitive assessment in dementia and primary progressive aphasia.
 - **Servicio de Salud Arauco:** occupational health, absence management, waiting lists and staff training.

@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Gabriel Salgado Maldonado"
 title_separator          : "-"
 name                     : &name "Gabriel Salgado Maldonado"
-description              : &description "Profesor Instructor, Escuela de Enfermeria, Facultad de Enfermeria y Obstetricia Universidad de los Andes (Chile)."
+description              : &description "Profesor Instructor, Escuela de Enfermería, Facultad de Enfermería y Obstetricia, Universidad de los Andes (Chile)."
 url                      : https://gsalgadoma.github.io
 baseurl                  : ""
 repository               : "gsalgadoma/gsalgadoma.github.io"
@@ -22,10 +22,10 @@ repository               : "gsalgadoma/gsalgadoma.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png.jpg"
+  avatar           : "profile.jpg"
   name             : "Gabriel Salgado Maldonado"
   pronouns         : "he/him"
-  bio              : "Profesor Instructor, Escuela de Enfermeria, Facultad de Enfermeria y Obstetricia Universidad de los Andes (Chile)."
+  bio              : "Profesor Instructor, Escuela de Enfermería, Facultad de Enfermería y Obstetricia, Universidad de los Andes (Chile)."
   location         : "Santiago, Chile"
   employer         : "Universidad de los Andes"
   uri              : ""
@@ -82,18 +82,18 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
-  books:
-    title: 'Libros/Manuales'
   manuscripts:
-    title: 'Articulos Científicos'
+    title: 'Artículos científicos'
+  books:
+    title: 'Libros, manuales y documentos técnicos'
   conferences:
-    title: 'Conferencias'
+    title: 'Presentaciones en congresos'
 
 # Site Settings
 teaser                   :
 breadcrumbs              : false
 words_per_minute         : 160
-future                   : true
+future                   : false
 read_more                : "disabled"
 talkmap_link             : false
 comments:
@@ -123,7 +123,7 @@ staticman:
       options:
         format           : "iso8601"
 atom_feed:
-  hide                   : false
+  hide                   : true
   path                   :
 
 # SEO Related
@@ -139,7 +139,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :
+og_image                 : "profile.jpg"
 og_description           :
 # For specifying social profiles
 social:
@@ -218,7 +218,7 @@ collections:
     output: true
     permalink: /:collection/:path/
   portfolio:
-    output: true
+    output: false
     permalink: /:collection/:path/
   talks:
     output: true

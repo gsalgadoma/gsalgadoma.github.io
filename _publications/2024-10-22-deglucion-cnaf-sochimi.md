@@ -3,6 +3,8 @@ title: "Evaluación de la deglución en adultos conectados a cánula nasal de al
 collection: publications
 category: conferences
 permalink: /publication/2024-10-22-deglucion-cnaf-sochimi/
+redirect_from:
+  - /publication/2024-02-17-paper-title-number-4
 excerpt: "Trabajo presentado en el Congreso SOCHIMI 2024, Viña del Mar, Chile."
 date: 2024-10-22
 venue: "Congreso SOCHIMI 2024, Viña del Mar, Chile"

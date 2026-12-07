@@ -11,6 +11,9 @@ main:
   - title: "Docencia"
     url: /teaching/
 
+  - title: "Charlas"
+    url: /talks/
+
   - title: "Recursos"
     url: /recursos/
     children:

@@ -7,5 +7,5 @@ excerpt: "Pilot randomized controlled study evaluating the acceptability, feasib
 date: 2024-07-29
 venue: "BMC Public Health"
 paperurl: "https://link.springer.com/article/10.1186/s12889-024-19499-2"
-citation: "Salgado G, Gaete J, Gana S, Valenzuela D, Araya R. Acceptability, feasibility and fidelity of the culturally adapted version of Unplugged (“Yo Sé Lo Que Quiero”), a substance use preventive program among adolescents in Chile: a pilot randomized controlled study. BMC Public Health. 2024;24:2026."
+citation: "Salgado G, Gaete J, Gana S, Valenzuela D, Araya R. Acceptability, feasibility and fidelity of the culturally adapted version of Unplugged (“Yo Sé Lo Que Quiero”), a substance use preventive program among adolescents in Chile: a pilot randomized controlled study. BMC Public Health. 2024;24:2026. doi:10.1186/s12889-024-19499-2"
 ---

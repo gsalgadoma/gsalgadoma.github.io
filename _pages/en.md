@@ -3,6 +3,8 @@ title: "Gabriel Salgado Maldonado"
 permalink: /en/
 lang: en
 author_profile: true
+redirect_from:
+  - /en/about/
 ---
 
 **Speech-Language Pathologist · Epidemiologist · Academic**
@@ -20,9 +22,18 @@ My academic work at **Universidad de los Andes, Chile**, builds on experience in
 ## Current roles
 
 - President, Chilean Society of Swallowing and Feeding (SOCHIDA).
-- Academic, Universidad de los Andes.
-- Director, Diploma in Intensive Care Speech-Language Pathology.
-- Director, Diploma in Adult Deglutology.
+- Instructor Professor, School of Nursing, Faculty of Nursing and Midwifery, Universidad de los Andes.
+- Director, Diploma in Intensive Care Speech-Language Pathology, Universidad de los Andes.
+- Director, Diploma in Adult Deglutology, Universidad de los Andes.
+
+## Tools and resources
+
+Free, open resources I have designed for patients, families, clinicians and students (in Spanish):
+
+- [Aphasia: information for people, families and professionals](/afasia/)
+- [Aphasia communication card](/carnet-afasia/) · [Tracheostomy ID card](/carnet-traqueostomia/)
+- [Alzheimer's family kit](/kit-alzheimer/)
+- [Aphasia study lab for SLP students](/estudio-afasia/)
 
 ## Recent publications
 
