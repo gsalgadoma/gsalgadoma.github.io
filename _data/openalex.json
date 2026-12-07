@@ -7,11 +7,11 @@
   "display_name": "Gabriel Salgado Maldonado",
   "verified_dois_count": 10,
   "verified_works_found": 10,
-  "verified_citations": 29,
+  "verified_citations": 30,
   "open_access_count": 10,
   "missing_in_openalex_count": 0,
   "missing_in_openalex": [],
-  "updated_at": "2026-11-30T21:29:08.359562+00:00",
+  "updated_at": "2026-12-07T21:56:59.538352+00:00",
   "works": [
     {
       "id": "https://openalex.org/W7213667497",
@@ -93,7 +93,7 @@
       "doi": "https://doi.org/10.23736/s1973-9087.23.07895-4",
       "cited_by_count": 7,
       "is_open_access": true,
-      "oa_status": "diamond",
+      "oa_status": "gold",
       "source": "European Journal of Physical and Rehabilitation Medicine",
       "landing_page_url": "http://dx.doi.org/10.23736/s1973-9087.23.07895-4"
     },
@@ -133,7 +133,7 @@
       "publication_date": "2020-11-23",
       "type": "article",
       "doi": "https://doi.org/10.5354/0719-4692.2020.60185",
-      "cited_by_count": 12,
+      "cited_by_count": 13,
       "is_open_access": true,
       "oa_status": "diamond",
       "source": "Revista Chilena de Fonoaudiología",
