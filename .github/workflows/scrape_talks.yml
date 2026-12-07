@@ -1,11 +1,9 @@
 name: Scrape Talk Locations
 
+# Mapa de charlas desactivado en el sitio (talkmap_link: false).
+# Se deja solo con ejecución manual para que no falle en cada cambio de _talks.
 on:
-  push:
-    paths:
-      - 'talks/**'
-      - '_talks/**'
-      - 'talkmap.ipynb'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,7 +18,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.9'  # Specify the Python version you need
+        python-version: '3.12'  # Specify the Python version you need
 
     - name: Install dependencies
       run: |
