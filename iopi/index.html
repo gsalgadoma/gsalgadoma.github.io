@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora IOPI · Entrenamiento lingual y aprendizaje motor</title>
+<meta name="description" content="Herramienta docente para calcular fuerza lingual máxima, reserva funcional, cargas de entrenamiento, dosis y feedback con IOPI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#14213D;--paper:#F6F4EE;--paper2:#ECE8DE;--card:#FFFDF8;--body:#46506A;--accent:#0E7C7B;--accent-soft:#DCEFEE;--warm:#C2552D;--warm-soft:#F7E3DA;--line:#D6D0C2;--ok:#1F7A3A;--ok-soft:#E1F2E6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0 0 .5rem;line-height:1.15}
+header{background:var(--ink);color:var(--paper);padding:56px 20px 44px}
+header .wrap{max-width:1100px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.8rem;color:#6FC7C3;margin-bottom:.6rem}
+header h1{font-size:clamp(1.9rem,4.5vw,3rem)}
+header p{color:#BFD8D5;max-width:760px;margin:.6rem 0 0}
+.bar{width:90px;height:6px;background:var(--warm);border-radius:3px;margin:18px 0}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav.tabs button{font:600 .92rem Inter,Arial,sans-serif;border:0;background:none;color:var(--body);padding:14px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1100px;margin:28px auto 60px;padding:0 16px}
+.panel{display:none}.panel.active{display:block}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+.lead{color:var(--body);margin:.2rem 0 1rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.hint{font-size:.82rem;color:#6B7287;margin-top:3px}
+input[type=number],select,input[type=text]{width:100%;font:1rem Inter,Arial,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,button:focus{outline:3px solid #9BD3D0;outline-offset:1px}
+.trials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th{background:var(--ink);color:var(--paper);text-align:left;padding:9px 10px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:500}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.remeasure td{background:var(--accent-soft)}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:16px}
+.kpi{background:var(--paper2);border-radius:12px;padding:14px}
+.kpi .v{font-family:'Space Grotesk',Arial,sans-serif;font-size:1.8rem;font-weight:700;color:var(--accent)}
+.kpi .l{font-size:.85rem;color:var(--body)}
+.flag{border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.93rem}
+.flag.warn{background:var(--warm-soft);border-left:5px solid var(--warm)}
+.flag.info{background:var(--accent-soft);border-left:5px solid var(--accent)}
+.flag.ok{background:var(--ok-soft);border-left:5px solid var(--ok)}
+.btn{font:600 .92rem Inter,Arial,sans-serif;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.warm{background:var(--warm)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gauge{height:26px;border-radius:13px;background:var(--paper2);position:relative;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.gauge .fill{height:100%;background:var(--warm)}
+.gauge .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:600;color:var(--ink)}
+.refs{font-size:.86rem;color:var(--body)}
+.refs li{margin-bottom:6px}
+.refs a{color:var(--accent)}
+.disclaimer{font-size:.85rem;color:#6B7287;text-align:center;margin-top:30px}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.warm{background:var(--warm-soft);color:var(--warm)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.trial-row{display:grid;grid-template-columns:50px 1fr 1fr 190px;gap:8px;align-items:center;margin-bottom:6px}
+@media print{nav.tabs,.actions,.no-print{display:none!important}.panel{display:block!important;page-break-inside:avoid}header{padding:20px}body{background:#fff}}
+@media(max-width:600px){.trial-row{grid-template-columns:36px 1fr 1fr 110px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Diplomado en Deglutología del Adulto · Herramienta docente</div>
+<h1>Calculadora IOPI</h1>
+<div class="bar"></div>
+<p>Calcula fuerza lingual máxima, reserva funcional, cargas de entrenamiento, dosis semanal, programación del feedback y cambio en el seguimiento. Los datos se procesan solo en tu navegador.</p>
+<div class="actions no-print">
+<button class="btn warm" id="loadCase">Cargar caso “Don Luis” (ficticio)</button>
+<button class="btn ghost" style="background:transparent;color:#BFD8D5;border-color:#BFD8D5" id="clearAll">Limpiar todo</button>
+<button class="btn ghost" style="background:transparent;color:#BFD8D5;border-color:#BFD8D5" onclick="window.print()">Imprimir / PDF</button>
+</div>
+</div></header>
+
+<nav class="tabs" role="tablist"><div class="wrap">
+<button role="tab" aria-selected="true" data-tab="t1">1 · Medición</button>
+<button role="tab" aria-selected="false" data-tab="t2">2 · Reserva funcional</button>
+<button role="tab" aria-selected="false" data-tab="t3">3 · Plan de entrenamiento</button>
+<button role="tab" aria-selected="false" data-tab="t4">4 · Sesión y feedback</button>
+<button role="tab" aria-selected="false" data-tab="t5">5 · Seguimiento</button>
+<button role="tab" aria-selected="false" data-tab="t6">Fundamentos</button>
+</div></nav>
+
+<main>
+
+<!-- 1. MEDICIÓN -->
+<div class="panel active" id="t1">
+<section class="box">
+<h2>Medición de línea base</h2>
+<p class="lead">Ingresa los 3 intentos de cada tarea. Se usa el valor máximo y se revisa la variabilidad entre intentos.</p>
+<div class="grid" style="margin-bottom:14px">
+<div><label for="sexo">Sexo</label><select id="sexo"><option value="">—</option><option>Mujer</option><option>Hombre</option></select></div>
+<div><label for="edad">Edad (años)</label><input type="number" id="edad" min="18" max="110"></div>
+<div><label for="device">Dispositivo</label><select id="device"><option value="iopi">IOPI</option><option value="tongueometer">Tongueometer</option></select></div>
+<div><label for="feedbackMed">Feedback visual al medir</label><select id="feedbackMed"><option>Sin feedback</option><option>Con feedback</option></select><div class="hint">Mantén la misma opción en cada reevaluación.</div></div>
+</div>
+<div class="grid2">
+<div>
+<label>MIP anterior (kPa)</label><div class="trials"><input type="number" step="0.1" class="m" data-k="mipA" aria-label="MIP anterior intento 1"><input type="number" step="0.1" class="m" data-k="mipA" aria-label="MIP anterior intento 2"><input type="number" step="0.1" class="m" data-k="mipA" aria-label="MIP anterior intento 3"></div>
+</div>
+<div>
+<label>MIP posterior (kPa)</label><div class="trials"><input type="number" step="0.1" class="m" data-k="mipP" aria-label="MIP posterior intento 1"><input type="number" step="0.1" class="m" data-k="mipP" aria-label="MIP posterior intento 2"><input type="number" step="0.1" class="m" data-k="mipP" aria-label="MIP posterior intento 3"></div>
+</div>
+<div>
+<label>Presión al tragar saliva, normal (kPa)</label><div class="trials"><input type="number" step="0.1" class="m" data-k="swN" aria-label="Deglución normal intento 1"><input type="number" step="0.1" class="m" data-k="swN" aria-label="Deglución normal intento 2"><input type="number" step="0.1" class="m" data-k="swN" aria-label="Deglución normal intento 3"></div>
+</div>
+<div>
+<label>Presión al tragar saliva con esfuerzo (kPa)</label><div class="trials"><input type="number" step="0.1" class="m" data-k="swE" aria-label="Deglución con esfuerzo intento 1"><input type="number" step="0.1" class="m" data-k="swE" aria-label="Deglución con esfuerzo intento 2"><input type="number" step="0.1" class="m" data-k="swE" aria-label="Deglución con esfuerzo intento 3"></div>
+</div>
+<div>
+<label>Resistencia anterior (s, al 50 % de la MIP)</label><div class="trials"><input type="number" step="0.1" class="m" data-k="endA" aria-label="Resistencia anterior intento 1"><input type="number" step="0.1" class="m" data-k="endA" aria-label="Resistencia anterior intento 2"><input type="number" step="0.1" class="m" data-k="endA" aria-label="Resistencia anterior intento 3"></div>
+<div class="hint" id="endTargetA"></div>
+</div>
+<div>
+<label>Resistencia posterior (s, al 50 % de la MIP)</label><div class="trials"><input type="number" step="0.1" class="m" data-k="endP" aria-label="Resistencia posterior intento 1"><input type="number" step="0.1" class="m" data-k="endP" aria-label="Resistencia posterior intento 2"><input type="number" step="0.1" class="m" data-k="endP" aria-label="Resistencia posterior intento 3"></div>
+<div class="hint" id="endTargetP"></div>
+</div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div><label for="cutoff">Punto de corte de debilidad (kPa)</label><input type="number" id="cutoff" value="33" step="1"><div class="hint">33 kPa: propuesto en adultos sanos de Taiwán (Wu 2020). Ajústalo a la norma que uses.</div></div>
+<div><label for="cvLimit">Variabilidad aceptable entre intentos (%)</label><input type="number" id="cvLimit" value="10" step="1"><div class="hint">Criterio docente para pedir un intento extra.</div></div>
+</div>
+<div class="res" id="medRes"></div>
+<div id="medFlags"></div>
+</section>
+</div>
+
+<!-- 2. RESERVA -->
+<div class="panel" id="t2">
+<section class="box">
+<h2>Reserva funcional</h2>
+<p class="lead">Distancia entre la presión máxima y la presión que se usa al tragar. Se calcula con los máximos de la pestaña 1.</p>
+<div class="grid" style="margin-bottom:6px">
+<div><label for="resSite">Comparar contra</label><select id="resSite"><option value="mipP">MIP posterior</option><option value="mipA">MIP anterior</option></select><div class="hint">La presión de deglución se registra con el bulbo en la ubicación que elijas; usa la misma.</div></div>
+<div><label for="resSw">Tarea deglutoria</label><select id="resSw"><option value="swN">Saliva, normal</option><option value="swE">Saliva con esfuerzo</option></select></div>
+</div>
+<div id="resOut"></div>
+<div class="flag info">En adultos sanos de Taiwán, tragar saliva o agua usó cerca del 80 a 90 % de la MIP (Wu 2020). La reserva es estrecha incluso en personas sanas: úsala para comparar al paciente consigo mismo en el tiempo.</div>
+</section>
+</div>
+
+<!-- 3. PLAN -->
+<div class="panel" id="t3">
+<section class="box">
+<h2>Plan de entrenamiento de resistencia lingual</h2>
+<p class="lead">Genera las metas en kPa semana a semana a partir de la MIP. Al remedir, ingresa la nueva MIP y las metas siguientes se recalculan.</p>
+<div class="grid">
+<div><label for="pSite">Ubicación del bulbo</label><select id="pSite"><option value="both">Anterior y posterior</option><option value="mipA">Solo anterior</option><option value="mipP">Solo posterior</option></select></div>
+<div><label for="pProto">Esquema de carga</label><select id="pProto"><option value="robbins">Clásico: 60 % semana 1, luego 80 %</option><option value="fixed">Carga fija</option><option value="ramp">Progresivo: 60 → 80 → 100 %</option></select></div>
+<div id="fixedWrap" style="display:none"><label for="pFixed">Carga fija (% de la MIP)</label><input type="number" id="pFixed" value="80" min="30" max="100"></div>
+<div><label for="pReps">Repeticiones por serie</label><input type="number" id="pReps" value="10" min="1"></div>
+<div><label for="pSets">Series por día</label><input type="number" id="pSets" value="3" min="1"></div>
+<div><label for="pDays">Días por semana</label><input type="number" id="pDays" value="3" min="1" max="7"></div>
+<div><label for="pWeeks">Semanas</label><input type="number" id="pWeeks" value="8" min="1" max="26"></div>
+<div><label for="pRemeasure">Remedir cada (semanas)</label><input type="number" id="pRemeasure" value="2" min="1"></div>
+<div><label for="pMaint">Refuerzo después del alta</label><select id="pMaint"><option value="1">1 sesión semanal</option><option value="2">2 sesiones semanales</option><option value="0">Sin refuerzo</option></select></div>
+</div>
+<div class="res" id="planKpi"></div>
+<div id="planFlags"></div>
+<div style="overflow-x:auto;margin-top:16px"><table id="planTable"></table></div>
+</section>
+</div>
+
+<!-- 4. SESIÓN Y FEEDBACK -->
+<div class="panel" id="t4">
+<section class="box">
+<h2>Registro de sesión y banda de feedback</h2>
+<p class="lead">Registra cada ensayo. La herramienta indica si quedó dentro de la banda alrededor de la meta y calcula la tasa de éxito.</p>
+<div class="grid">
+<div><label for="sMip">MIP de referencia (kPa)</label><input type="number" id="sMip" step="0.1"><div class="hint">Se completa con la MIP posterior de la pestaña 1; puedes cambiarla.</div></div>
+<div><label for="sPct">Meta (% de la MIP)</label><input type="number" id="sPct" value="80"></div>
+<div><label for="sBand">Banda de feedback (± %)</label><input type="number" id="sBand" value="10"><div class="hint">Informar solo si el ensayo sale de la banda (feedback por banda).</div></div>
+<div><label for="sMode">Tipo de meta</label><select id="sMode"><option value="min">Fuerza: alcanzar o superar la meta</option><option value="band">Precisión: quedar dentro de la banda</option></select></div>
+</div>
+<div class="res" id="sessKpi"></div>
+<div style="margin-top:16px" id="trialList"></div>
+<div class="actions"><button class="btn" id="addTrial">+ Agregar ensayo</button><button class="btn ghost" id="add10">+ 10 ensayos</button><button class="btn ghost" id="randTargets">Metas variables al azar (30–90 %)</button><button class="btn ghost" id="clearTrials">Borrar ensayos</button></div>
+</section>
+<section class="box">
+<h2>Programación del feedback desvanecido</h2>
+<p class="lead">Distribuye en qué ensayos el paciente ve la pantalla. El feedback baja de una semana a otra para favorecer la retención.</p>
+<div class="grid">
+<div><label for="fStart">Ensayos con feedback al inicio (%)</label><input type="number" id="fStart" value="100" min="0" max="100"></div>
+<div><label for="fEnd">Ensayos con feedback al final (%)</label><input type="number" id="fEnd" value="20" min="0" max="100"></div>
+<div><label for="fTrials">Ensayos por sesión</label><input type="number" id="fTrials" value="30" min="1"></div>
+<div><label for="fWeeks">Semanas</label><input type="number" id="fWeeks" value="8" min="1"></div>
+<div><label for="fSummary">Feedback resumido cada</label><select id="fSummary"><option value="0">No usar</option><option value="5" selected>5 ensayos</option><option value="10">10 ensayos</option></select></div>
+</div>
+<div style="overflow-x:auto;margin-top:16px"><table id="fadeTable"></table></div>
+<div class="flag info">Sugerencia: en fase de fuerza el feedback continuo ayuda a alcanzar la carga; en fase de habilidad, pida al paciente que estime cuánto apretó antes de mostrar el valor.</div>
+</section>
+</div>
+
+<!-- 5. SEGUIMIENTO -->
+<div class="panel" id="t5">
+<section class="box">
+<h2>Seguimiento y cambio</h2>
+<p class="lead">Compara la línea base con la reevaluación. La línea base se toma de la pestaña 1.</p>
+<div style="overflow-x:auto"><table id="fuTable"></table></div>
+<div id="fuFlags"></div>
+<div class="flag info">Referencia: un metaanálisis en red en adultos mayores con disfagia estimó ganancias medias cercanas a 4 kPa (anterior y posterior) con ejercicios de resistencia lingual (Chen 2025). Más fuerza no garantiza seguridad: el ECA de Steele (2016) mostró menos residuo valecular sin cambios en la penetración-aspiración. Complementa con una evaluación instrumental.</div>
+</section>
+</div>
+
+<!-- 6. FUNDAMENTOS -->
+<div class="panel" id="t6">
+<section class="box">
+<h2>Cómo calcula la herramienta</h2>
+<table>
+<tr><th>Cálculo</th><th>Fórmula</th></tr>
+<tr><td>Valor representativo</td><td>Máximo de los intentos válidos</td></tr>
+<tr><td>Variabilidad entre intentos</td><td>(máximo − mínimo) ÷ máximo × 100</td></tr>
+<tr><td>Meta de resistencia</td><td>50 % de la MIP del mismo sitio</td></tr>
+<tr><td>Reserva funcional</td><td>MIP − presión deglutoria (kPa); uso = presión deglutoria ÷ MIP × 100</td></tr>
+<tr><td>Meta de entrenamiento</td><td>MIP vigente × % de carga</td></tr>
+<tr><td>Volumen</td><td>repeticiones × series × días × semanas (× 2 si se entrenan ambos sitios)</td></tr>
+<tr><td>Éxito de sesión</td><td>ensayos logrados ÷ ensayos totales × 100</td></tr>
+<tr><td>Feedback desvanecido</td><td>interpolación lineal entre % inicial y final a lo largo de las semanas</td></tr>
+<tr><td>Cambio</td><td>reevaluación − línea base (kPa y %)</td></tr>
+</table>
+</section>
+<section class="box">
+<h2>Referencias</h2>
+<ol class="refs">
+<li>Burkhead LM, Sapienza CM, Rosenbek JC. Strength-training exercise in dysphagia rehabilitation. Dysphagia 2007. <a href="https://doi.org/10.1007/s00455-006-9074-z" target="_blank" rel="noopener">DOI</a></li>
+<li>Chen NC, Pu L, Chen KM. Swallowing rehabilitation exercises in older adults: network meta-analysis. Disabil Rehabil 2025. <a href="https://doi.org/10.1080/09638288.2025.2522790" target="_blank" rel="noopener">DOI</a></li>
+<li>Clark HM, et al. Effects of directional exercise on lingual strength. JSLHR 2009. <a href="https://doi.org/10.1044/1092-4388(2009/08-0062)" target="_blank" rel="noopener">DOI</a></li>
+<li>Drulia T, et al. Tongueometer vs IOPI in typically aging adults. JSLHR 2024. <a href="https://doi.org/10.1044/2023_JSLHR-23-00488" target="_blank" rel="noopener">DOI</a></li>
+<li>Kao SH, et al. Tongue resistance and strengthening exercises in frail older adults with MCI. J Oral Rehabil 2026. <a href="https://doi.org/10.1111/joor.70087" target="_blank" rel="noopener">DOI</a></li>
+<li>Kleim JA, Jones TA. Principles of experience-dependent neural plasticity. JSLHR 2008. <a href="https://doi.org/10.1044/1092-4388(2008/018)" target="_blank" rel="noopener">DOI</a></li>
+<li>Maas E, et al. Principles of motor learning in treatment of motor speech disorders. AJSLP 2008. <a href="https://doi.org/10.1044/1058-0360(2008/025)" target="_blank" rel="noopener">DOI</a></li>
+<li>Robbins J, et al. The effects of lingual exercise on swallowing in older adults. J Am Geriatr Soc 2005. <a href="https://doi.org/10.1111/j.1532-5415.2005.53467.x" target="_blank" rel="noopener">DOI</a></li>
+<li>Robbins J, et al. The effects of lingual exercise in stroke patients with dysphagia. Arch Phys Med Rehabil 2007. <a href="https://doi.org/10.1016/j.apmr.2006.11.002" target="_blank" rel="noopener">DOI</a></li>
+<li>Steele CM, et al. Two tongue-pressure resistance training protocols for post-stroke dysphagia. Dysphagia 2016. <a href="https://doi.org/10.1007/s00455-016-9699-5" target="_blank" rel="noopener">DOI</a></li>
+<li>Van den Steen L, et al. Specificity of bulb position and detraining effects. Dysphagia 2018. <a href="https://doi.org/10.1007/s00455-017-9858-3" target="_blank" rel="noopener">DOI</a></li>
+<li>Van den Steen L, et al. Does exercise load matter? Dysphagia 2019. <a href="https://doi.org/10.1007/s00455-018-9940-5" target="_blank" rel="noopener">DOI</a></li>
+<li>Van den Steen L, et al. Effect of exercise frequency. Folia Phoniatr Logop 2021. <a href="https://doi.org/10.1159/000505153" target="_blank" rel="noopener">DOI</a></li>
+<li>Vanderwegen J, et al. Tongue strength and endurance in healthy Belgian adults. Dysphagia 2013. <a href="https://doi.org/10.1007/s00455-012-9425-x" target="_blank" rel="noopener">DOI</a></li>
+<li>Wu SJ, et al. Labial and lingual strength among healthy Chinese adults in Taiwan. IJERPH 2020. <a href="https://doi.org/10.3390/ijerph17217904" target="_blank" rel="noopener">DOI</a></li>
+</ol>
+</section>
+</div>
+
+<p class="disclaimer">Herramienta con fines docentes. No reemplaza el juicio clínico ni la evaluación instrumental. · Gabriel Salgado Maldonado · <a href="/">gsalgadoma.github.io</a></p>
+</main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const KEY='iopi-calc-v1';
+const fmt=(x,d=1)=>(x==null||isNaN(x))?'—':Number(x).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let state={trials:[],fu:{}};
+
+/* Tabs */
+$$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  $$('nav.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+  b.setAttribute('aria-selected','true');
+  $$('.panel').forEach(p=>p.classList.remove('active'));
+  $('#'+b.dataset.tab).classList.add('active');
+}));
+
+/* Measurement */
+const LABELS={mipA:'MIP anterior',mipP:'MIP posterior',swN:'Deglución normal',swE:'Deglución con esfuerzo',endA:'Resistencia anterior',endP:'Resistencia posterior'};
+function getVals(k){return $$('.m[data-k="'+k+'"]').map(i=>num(i.value)).filter(v=>v!=null&&v>=0)}
+function summary(k){const v=getVals(k);if(!v.length)return null;const mx=Math.max(...v),mn=Math.min(...v);return{max:mx,min:mn,n:v.length,mean:v.reduce((a,b)=>a+b,0)/v.length,var:mx>0?(mx-mn)/mx*100:0}}
+function M(k){const s=summary(k);return s?s.max:null}
+
+function renderMed(){
+  const cut=num($('#cutoff').value), lim=num($('#cvLimit').value)||10;
+  let html='', flags='';
+  ['mipA','mipP','swN','swE','endA','endP'].forEach(k=>{
+    const s=summary(k); if(!s) return;
+    const unit=k.startsWith('end')?'s':'kPa';
+    let tag='';
+    if((k==='mipA'||k==='mipP')&&cut!=null){tag=s.max<cut?'<span class="pill warm">Bajo el corte</span>':'<span class="pill ok">Sobre el corte</span>'}
+    html+=`<div class="kpi"><div class="l">${LABELS[k]} · máx.</div><div class="v">${fmt(s.max)} <span style="font-size:1rem">${unit}</span></div><div class="l">Promedio ${fmt(s.mean)} · variabilidad ${fmt(s.var,0)} % ${tag}</div></div>`;
+    if(s.n>=2&&s.var>lim) flags+=`<div class="flag warn"><b>${LABELS[k]}:</b> la diferencia entre intentos (${fmt(s.var,0)} %) supera el ${fmt(lim,0)} %. Considere un intento adicional tras descanso.</div>`;
+    if(s.n<3) flags+=`<div class="flag info"><b>${LABELS[k]}:</b> ${s.n} de 3 intentos registrados.</div>`;
+  });
+  const a=M('mipA'),p=M('mipP');
+  $('#endTargetA').textContent=a?`Meta para sostener: ${fmt(a*0.5)} kPa`:'';
+  $('#endTargetP').textContent=p?`Meta para sostener: ${fmt(p*0.5)} kPa`:'';
+  if(a&&p&&p>a) flags+=`<div class="flag info">La MIP posterior supera a la anterior; en adultos sanos suele ser al revés (Vanderwegen 2013). Revise la posición del bulbo.</div>`;
+  if($('#device').value==='tongueometer') flags+=`<div class="flag warn">Tongueometer registra presiones más bajas que IOPI: no compare con normas ni cortes de IOPI (Drulia 2024; Krekeler 2024).</div>`;
+  const age=num($('#edad').value);
+  if(age&&age>70) flags+=`<div class="flag info">Mayor de 70 años: la fuerza anterior y posterior es significativamente menor que en adultos más jóvenes (Vanderwegen 2013). Interprete el corte con esa consideración.</div>`;
+  $('#medRes').innerHTML=html||'<p class="hint">Ingresa intentos para ver resultados.</p>';
+  $('#medFlags').innerHTML=flags;
+}
+
+/* Reserve */
+function renderRes(){
+  const site=$('#resSite').value, sw=$('#resSw').value, mip=M(site), sp=M(sw);
+  if(!mip||!sp){$('#resOut').innerHTML='<p class="hint">Necesitas la MIP y la presión deglutoria en la pestaña 1.</p>';return}
+  const use=sp/mip*100, reserve=mip-sp;
+  const w=Math.min(use,100);
+  let note='';
+  if(use>100) note='<div class="flag warn">La presión deglutoria supera la MIP registrada: probablemente la MIP está subestimada. Repita la medición máxima.</div>';
+  $('#resOut').innerHTML=`<div class="res">
+  <div class="kpi"><div class="l">MIP (${site==='mipA'?'anterior':'posterior'})</div><div class="v">${fmt(mip)} kPa</div></div>
+  <div class="kpi"><div class="l">Presión deglutoria</div><div class="v">${fmt(sp)} kPa</div></div>
+  <div class="kpi"><div class="l">Reserva funcional</div><div class="v">${fmt(reserve)} kPa</div></div>
+  <div class="kpi"><div class="l">Uso de la MIP al tragar</div><div class="v">${fmt(use,0)} %</div></div></div>
+  <div class="gauge" role="img" aria-label="Uso de la MIP al tragar: ${fmt(use,0)} por ciento"><div class="fill" style="width:${w}%"></div><div class="txt">${fmt(use,0)} % de la fuerza máxima usada al tragar · reserva ${fmt(Math.max(0,100-use),0)} %</div></div>${note}`;
+}
+
+/* Plan */
+function loadFor(proto,week,weeks,fixed){
+  if(proto==='fixed') return fixed;
+  if(proto==='robbins') return week===1?60:80;
+  const third=Math.max(1,Math.ceil(weeks/3));
+  return week<=third?60:(week<=2*third?80:100);
+}
+function renderPlan(){
+  $('#fixedWrap').style.display=$('#pProto').value==='fixed'?'block':'none';
+  const site=$('#pSite').value, proto=$('#pProto').value, fixed=num($('#pFixed').value)||80;
+  const reps=num($('#pReps').value)||0, sets=num($('#pSets').value)||0, days=num($('#pDays').value)||0, weeks=Math.min(26,num($('#pWeeks').value)||0), rem=num($('#pRemeasure').value)||2;
+  const sites=site==='both'?['mipA','mipP']:[site];
+  const base={}; sites.forEach(s=>base[s]=M(s));
+  const perSession=reps*sets, perWeek=perSession*days*sites.length, total=perWeek*weeks;
+  $('#planKpi').innerHTML=`<div class="kpi"><div class="l">Repeticiones por día${sites.length>1?' (cada sitio)':''}</div><div class="v">${perSession}</div></div>
+  <div class="kpi"><div class="l">Repeticiones por semana</div><div class="v">${perWeek}</div></div>
+  <div class="kpi"><div class="l">Repeticiones en el programa</div><div class="v">${total.toLocaleString('es-CL')}</div></div>
+  <div class="kpi"><div class="l">Reevaluaciones</div><div class="v">${Math.floor(weeks/rem)}</div></div>`;
+  let flags='';
+  if(days<3) flags+='<div class="flag warn">Menos de 3 días por semana: los estudios con efecto usaron al menos 3 (Van den Steen 2021).</div>';
+  if(sites.some(s=>!base[s])) flags+='<div class="flag info">Falta la MIP de línea base en la pestaña 1: las metas en kPa quedan en blanco.</div>';
+  if(proto==='fixed'&&fixed>=100) flags+='<div class="flag info">Carga del 100 %: mayor ganancia de fuerza pero menor tasa de ensayos logrados (Van den Steen 2019).</div>';
+  $('#planFlags').innerHTML=flags;
+  // table
+  let head='<tr><th>Semana</th><th>Carga</th>'+sites.map(s=>`<th>MIP vigente ${s==='mipA'?'ant.':'post.'} (kPa)</th><th>Meta ${s==='mipA'?'ant.':'post.'} (kPa)</th>`).join('')+'<th>Nota</th></tr>';
+  let rows='', cur={...base};
+  for(let w=1;w<=weeks;w++){
+    const isRem=(w>1)&&((w-1)%rem===0);
+    if(isRem) sites.forEach(s=>{const v=num((state.remeas||{})[s+'_'+w]);if(v)cur[s]=v});
+    const pct=loadFor(proto,w,weeks,fixed);
+    let cells='';
+    sites.forEach(s=>{
+      const inp=isRem?`<input type="number" step="0.1" class="remIn" data-k="${s}_${w}" value="${esc((state.remeas||{})[s+'_'+w]||'')}" placeholder="${cur[s]?fmt(cur[s]):'nueva MIP'}" aria-label="Nueva MIP semana ${w}" style="max-width:120px">`:fmt(cur[s]);
+      cells+=`<td>${inp}</td><td><b>${cur[s]?fmt(cur[s]*pct/100):'—'}</b></td>`;
+    });
+    rows+=`<tr class="${isRem?'remeasure':''}"><td>${w}</td><td>${pct} %</td>${cells}<td>${isRem?'Remedir MIP y recalcular':(w===1?'Familiarización con el bulbo y la meta':'')}</td></tr>`;
+  }
+  const maint=num($('#pMaint').value);
+  if(maint) rows+=`<tr><td colspan="${3+sites.length*2}"><b>Después del alta:</b> refuerzo con ${maint} sesión${maint>1?'es':''} semanal${maint>1?'es':''} a la última carga, y remedición mensual.</td></tr>`;
+  $('#planTable').innerHTML=head+rows;
+  $$('.remIn').forEach(i=>i.addEventListener('change',e=>{state.remeas=state.remeas||{};state.remeas[i.dataset.k]=i.value;save();renderPlan()}));
+}
+
+/* Session */
+function sessTarget(t){const mip=num($('#sMip').value);const pct=t.pct!=null?t.pct:num($('#sPct').value);return mip&&pct?mip*pct/100:null}
+function judge(t){
+  const tg=sessTarget(t), v=num(t.val); if(tg==null||v==null) return null;
+  const band=(num($('#sBand').value)||10)/100*tg;
+  const mode=$('#sMode').value;
+  const inBand=Math.abs(v-tg)<=band;
+  const ok=mode==='min'?v>=tg:inBand;
+  return{tg,v,inBand,ok,dev:(v-tg)/tg*100};
+}
+function renderSess(){
+  let list='<div class="trial-row" style="font-weight:600;font-size:.85rem"><div>#</div><div>Meta (% MIP)</div><div>Presión lograda (kPa)</div><div>Resultado</div></div>';
+  let ok=0,n=0,inb=0,devs=[];
+  state.trials.forEach((t,i)=>{
+    const j=judge(t);
+    let res='—';
+    if(j){n++;if(j.ok)ok++;if(j.inBand)inb++;devs.push(Math.abs(j.dev));
+      res=j.ok?`<span class="pill ok">Logrado</span>`:`<span class="pill warm">${j.v<j.tg?'Bajo':'Sobre'} ${fmt(Math.abs(j.dev),0)} %</span>`;}
+    const pctVal=t.pct!=null?t.pct:'';
+    list+=`<div class="trial-row"><div>${i+1}</div><input type="number" class="tPct" data-i="${i}" value="${esc(pctVal)}" placeholder="${esc($('#sPct').value)}" aria-label="Meta ensayo ${i+1}"><input type="number" step="0.1" class="tVal" data-i="${i}" value="${esc(t.val||'')}" aria-label="Presión ensayo ${i+1}"><div>${res}${j?` <span class="hint">meta ${fmt(j.tg)}</span>`:''}</div></div>`;
+  });
+  $('#trialList').innerHTML=state.trials.length?list:'<p class="hint">Agrega ensayos para registrar la sesión.</p>';
+  const tg=sessTarget({});
+  $('#sessKpi').innerHTML=`<div class="kpi"><div class="l">Meta actual</div><div class="v">${tg?fmt(tg):'—'} kPa</div></div>
+  <div class="kpi"><div class="l">Banda de feedback</div><div class="v">${tg?fmt(tg*(1-(num($('#sBand').value)||10)/100))+'–'+fmt(tg*(1+(num($('#sBand').value)||10)/100)):'—'}</div></div>
+  <div class="kpi"><div class="l">Tasa de éxito</div><div class="v">${n?fmt(ok/n*100,0)+' %':'—'}</div><div class="l">${ok} de ${n} ensayos</div></div>
+  <div class="kpi"><div class="l">Desvío medio de la meta</div><div class="v">${devs.length?fmt(devs.reduce((a,b)=>a+b,0)/devs.length,0)+' %':'—'}</div><div class="l">Dentro de banda: ${inb}</div></div>`;
+  $$('.tPct').forEach(el=>el.addEventListener('change',()=>{const v=num(el.value);state.trials[el.dataset.i].pct=v;save();renderSess()}));
+  $$('.tVal').forEach(el=>el.addEventListener('change',()=>{state.trials[el.dataset.i].val=el.value;save();renderSess()}));
+}
+function renderFade(){
+  const s=num($('#fStart').value)??100, e=num($('#fEnd').value)??20, tr=num($('#fTrials').value)||30, wk=Math.min(26,num($('#fWeeks').value)||8), sum=num($('#fSummary').value);
+  let rows='<tr><th>Semana</th><th>% ensayos con feedback</th><th>Ensayos con pantalla</th><th>Ensayos sin pantalla</th><th>Sugerencia</th></tr>';
+  for(let w=1;w<=wk;w++){
+    const pct=wk===1?s:s+(e-s)*(w-1)/(wk-1);
+    const withF=Math.round(tr*pct/100);
+    let sug=pct>=80?'Feedback continuo para alcanzar la carga':(pct>=40?'Alternar: estimar antes de mirar':'Mayoría sin pantalla; resumen al final del bloque');
+    if(sum&&pct<80) sug+=` · resumen cada ${sum} ensayos`;
+    rows+=`<tr><td>${w}</td><td>${fmt(pct,0)} %</td><td>${withF}</td><td>${tr-withF}</td><td>${sug}</td></tr>`;
+  }
+  $('#fadeTable').innerHTML=rows;
+}
+
+/* Follow-up */
+function renderFU(){
+  const keys=['mipA','mipP','swN','swE','endA','endP'];
+  let rows='<tr><th>Medida</th><th>Línea base</th><th>Reevaluación</th><th>Cambio</th><th>Cambio %</th></tr>', flags='';
+  keys.forEach(k=>{
+    const b=M(k), f=num(state.fu[k]);
+    const unit=k.startsWith('end')?'s':'kPa';
+    const d=(b!=null&&f!=null)?f-b:null, dp=(d!=null&&b)?d/b*100:null;
+    rows+=`<tr><td>${LABELS[k]} (${unit})</td><td>${fmt(b)}</td><td><input type="number" step="0.1" class="fuIn" data-k="${k}" value="${esc(state.fu[k]||'')}" aria-label="Reevaluación ${LABELS[k]}" style="max-width:120px"></td><td>${d==null?'—':(d>0?'+':'')+fmt(d)}</td><td>${dp==null?'—':(dp>0?'+':'')+fmt(dp,0)+' %'}</td></tr>`;
+  });
+  const b1=M('mipP'),f1=num(state.fu.mipP),b2=M('swN'),f2=num(state.fu.swN);
+  if(b1&&f1&&b2&&f2){
+    const u0=b2/b1*100,u1=f2/f1*100;
+    flags+=`<div class="flag ${u1<u0?'ok':'info'}">Uso de la MIP posterior al tragar: ${fmt(u0,0)} % → ${fmt(u1,0)} %. ${u1<u0?'La reserva funcional aumentó.':'La reserva funcional no aumentó.'}</div>`;
+  }
+  $('#fuTable').innerHTML=rows; $('#fuFlags').innerHTML=flags;
+  $$('.fuIn').forEach(el=>el.addEventListener('change',()=>{state.fu[el.dataset.k]=el.value;save();renderFU()}));
+}
+
+/* Persistence */
+function collect(){
+  const d={...state,fields:{}};
+  $$('input[id],select[id]').forEach(el=>d.fields[el.id]=el.value);
+  d.m={}; ['mipA','mipP','swN','swE','endA','endP'].forEach(k=>d.m[k]=$$('.m[data-k="'+k+'"]').map(i=>i.value));
+  return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}}
+function apply(d){
+  if(!d) return;
+  Object.entries(d.fields||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
+  Object.entries(d.m||{}).forEach(([k,arr])=>$$('.m[data-k="'+k+'"]').forEach((i,ix)=>i.value=arr[ix]||''));
+  state.trials=d.trials||[]; state.fu=d.fu||{}; state.remeas=d.remeas||{};
+}
+function syncSessMip(force){const p=M('mipP');if(p&&(force||!$('#sMip').value))$('#sMip').value=p}
+function renderAll(){renderMed();renderRes();renderPlan();renderSess();renderFade();renderFU()}
+
+document.addEventListener('input',e=>{
+  if(e.target.matches('.tPct,.tVal,.fuIn,.remIn'))return;
+  if(e.target.classList.contains('m'))syncSessMip(false);
+  renderAll();save();
+});
+$('#addTrial').onclick=()=>{state.trials.push({val:'',pct:null});save();renderSess()};
+$('#add10').onclick=()=>{for(let i=0;i<10;i++)state.trials.push({val:'',pct:null});save();renderSess()};
+$('#clearTrials').onclick=()=>{state.trials=[];save();renderSess()};
+$('#randTargets').onclick=()=>{
+  if(!state.trials.length)for(let i=0;i<10;i++)state.trials.push({val:'',pct:null});
+  const opts=[30,40,50,60,70,80,90];
+  state.trials.forEach(t=>t.pct=opts[Math.floor(Math.random()*opts.length)]);
+  $('#sMode').value='band';save();renderSess();
+};
+$('#clearAll').onclick=()=>{if(!confirm('¿Borrar todos los datos ingresados?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$('#loadCase').onclick=()=>{
+  apply({fields:{sexo:'Hombre',edad:'78',device:'iopi',feedbackMed:'Sin feedback',cutoff:'33',cvLimit:'10',resSite:'mipP',resSw:'swN',pSite:'both',pProto:'robbins',pFixed:'80',pReps:'10',pSets:'3',pDays:'3',pWeeks:'8',pRemeasure:'2',pMaint:'1',sPct:'80',sBand:'10',sMode:'min',fStart:'100',fEnd:'20',fTrials:'30',fWeeks:'8',fSummary:'5'},
+    m:{mipA:['26.5','28','27.2'],mipP:['22.8','24','23.1'],swN:['21','22','20.5'],swE:['23','24.5','23.8'],endA:['9','11','10.2'],endP:['7.5','8','6.9']},
+    trials:[{val:'19.5',pct:null},{val:'18.2',pct:null},{val:'20.1',pct:null},{val:'17.6',pct:null},{val:'19.0',pct:null}],
+    fu:{mipA:'32',mipP:'29',swN:'22.5',swE:'27',endA:'13',endP:'10'},remeas:{}});
+  syncSessMip(true);renderAll();save();
+  $('nav.tabs button[data-tab="t1"]').click();
+};
+
+try{apply(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+syncSessMip(false);
+renderAll();
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,12 @@ author_profile: true
 
 <div class="prof-grid">
   <div class="prof-card">
+    <span class="prof-kicker">Deglución · Entrenamiento lingual · Docencia</span>
+    <h3>Calculadora IOPI</h3>
+    <p>Calcula fuerza lingual máxima, reserva funcional, metas de entrenamiento por semana, programación del feedback desvanecido y cambio en el seguimiento. Incluye un caso ficticio para practicar.</p>
+    <a class="prof-button" href="/iopi/">Abrir calculadora →</a>
+  </div>
+  <div class="prof-card">
     <span class="prof-kicker">Demencia · Comunicación · Deglución</span>
     <h3>Fonoaudiología y enfermedad de Alzheimer</h3>
     <p>Recurso basado en evidencia sobre evaluación e intervención en lenguaje, comunicación funcional y disfagia. Incluye síntesis de resultados, recomendaciones clínicas y 11 referencias comentadas.</p>
