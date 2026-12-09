@@ -60,6 +60,26 @@ tr.remeasure td{background:var(--accent-soft)}
 .pill.warm{background:var(--warm-soft);color:var(--warm)}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .trial-row{display:grid;grid-template-columns:50px 1fr 1fr 190px;gap:8px;align-items:center;margin-bottom:6px}
+.chartbox{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.chartbox h3{font-size:1.15rem}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--body);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+svg text{font-family:Inter,Arial,sans-serif}
+.sim{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:stretch;margin-top:14px}
+.sim canvas{width:100%;height:260px;background:#fff;border:1px solid var(--line);border-radius:12px;display:block}
+.meter{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.meter .tube{position:relative;width:46px;flex:1;min-height:150px;background:var(--paper2);border-radius:10px;overflow:hidden}
+.meter .lvl{position:absolute;left:0;right:0;bottom:0;background:#0A6FB0;transition:none}
+.meter .tgt{position:absolute;left:-4px;right:-4px;height:3px;background:var(--warm)}
+.meter .bandz{position:absolute;left:0;right:0;background:rgba(194,85,45,.18)}
+.light{width:34px;height:34px;border-radius:50%;background:#D9D4C7;border:2px solid var(--line)}
+.light.on{background:#1F7A3A;box-shadow:0 0 14px #1F7A3A}
+.readout{font-family:'Space Grotesk',Arial,sans-serif;font-size:1.6rem;font-weight:700}
+.hidden-screen{filter:blur(14px);opacity:.25}
+.press{font:700 1.05rem Inter,Arial,sans-serif;padding:16px 26px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer;user-select:none;touch-action:none}
+.press.active{background:#0A6FB0}
+@media(max-width:700px){.sim{grid-template-columns:1fr}}
 @media print{nav.tabs,.actions,.no-print{display:none!important}.panel{display:block!important;page-break-inside:avoid}header{padding:20px}body{background:#fff}}
 @media(max-width:600px){.trial-row{grid-template-columns:36px 1fr 1fr 110px}}
 </style>
@@ -127,6 +147,12 @@ tr.remeasure td{background:var(--accent-soft)}
 </div>
 <div class="res" id="medRes"></div>
 <div id="medFlags"></div>
+<div class="chartbox">
+<h3>MIP anterior frente a valores de referencia en adultos hispanohablantes</h3>
+<p class="hint">Percentiles por grupo de edad de 363 adultos sanos de Granada, España, medidos con IOPI (mejor de 3 intentos; Marín-Bernard et al., 2024). Solo hay valores para la MIP anterior. Pasa el cursor sobre las franjas para ver los valores.</p>
+<div id="refChart"></div>
+<div id="refText"></div>
+</div>
 </section>
 </div>
 
@@ -162,12 +188,33 @@ tr.remeasure td{background:var(--accent-soft)}
 </div>
 <div class="res" id="planKpi"></div>
 <div id="planFlags"></div>
+<div class="chartbox"><h3>Meta de entrenamiento por semana</h3><div id="planChart"></div></div>
 <div style="overflow-x:auto;margin-top:16px"><table id="planTable"></table></div>
 </section>
 </div>
 
 <!-- 4. SESIÓN Y FEEDBACK -->
 <div class="panel" id="t4">
+<section class="box">
+<h2>Simulador de pantalla de biofeedback</h2>
+<p class="lead">Mantén presionado el botón (o la barra espaciadora) para “apretar el bulbo”: mientras más tiempo lo sostienes, más presión se genera. La luz se enciende al alcanzar la meta. Cambia el tipo de feedback para mostrar en clase la diferencia entre ver la pantalla, conocer solo el resultado o no recibir información.</p>
+<div class="grid">
+<div><label for="simFb">Feedback</label><select id="simFb"><option value="cont">Continuo: pantalla visible</option><option value="kr">Solo resultado al soltar</option><option value="none">Sin feedback</option></select></div>
+<div><label for="simLog">Registro</label><select id="simLog"><option value="yes">Guardar el pico de cada intento como ensayo</option><option value="no">No guardar</option></select></div>
+</div>
+<div class="sim">
+<div id="simScreen"><canvas id="simCanvas" aria-label="Curva de presión en el tiempo con la meta y la banda de feedback"></canvas></div>
+<div class="meter" id="simMeter">
+<div class="light" id="simLight" aria-hidden="true"></div>
+<div class="small" id="simLightTxt" style="font-size:.8rem;text-align:center;color:var(--body)">Meta no alcanzada</div>
+<div class="tube"><div class="bandz" id="simBand"></div><div class="lvl" id="simLvl" style="height:0"></div><div class="tgt" id="simTgt"></div></div>
+<div class="readout" id="simVal">0,0</div><div class="small" style="font-size:.8rem;color:var(--body)">kPa</div>
+</div>
+</div>
+<div class="actions"><button class="press" id="simPress" aria-label="Mantener presionado para apretar el bulbo">Mantener presionado para apretar</button></div>
+<div id="simResult" aria-live="polite"></div>
+<p class="hint">La fuerza máxima del paciente simulado es la MIP de referencia del registro de sesión; la meta y la banda vienen de los campos de abajo. Es una simulación docente, no reproduce el software de ningún equipo.</p>
+</section>
 <section class="box">
 <h2>Registro de sesión y banda de feedback</h2>
 <p class="lead">Registra cada ensayo. La herramienta indica si quedó dentro de la banda alrededor de la meta y calcula la tasa de éxito.</p>
@@ -178,6 +225,7 @@ tr.remeasure td{background:var(--accent-soft)}
 <div><label for="sMode">Tipo de meta</label><select id="sMode"><option value="min">Fuerza: alcanzar o superar la meta</option><option value="band">Precisión: quedar dentro de la banda</option></select></div>
 </div>
 <div class="res" id="sessKpi"></div>
+<div class="chartbox" id="sessChartBox"><h3>Ensayos frente a la meta</h3><div id="sessChart"></div></div>
 <div style="margin-top:16px" id="trialList"></div>
 <div class="actions"><button class="btn" id="addTrial">+ Agregar ensayo</button><button class="btn ghost" id="add10">+ 10 ensayos</button><button class="btn ghost" id="randTargets">Metas variables al azar (30–90 %)</button><button class="btn ghost" id="clearTrials">Borrar ensayos</button></div>
 </section>
@@ -202,6 +250,7 @@ tr.remeasure td{background:var(--accent-soft)}
 <h2>Seguimiento y cambio</h2>
 <p class="lead">Compara la línea base con la reevaluación. La línea base se toma de la pestaña 1.</p>
 <div style="overflow-x:auto"><table id="fuTable"></table></div>
+<div class="chartbox"><h3>Línea base y reevaluación (kPa)</h3><div id="fuChart"></div></div>
 <div id="fuFlags"></div>
 <div class="flag info">Referencia: un metaanálisis en red en adultos mayores con disfagia estimó ganancias medias cercanas a 4 kPa (anterior y posterior) con ejercicios de resistencia lingual (Chen 2025). Más fuerza no garantiza seguridad: el ECA de Steele (2016) mostró menos residuo valecular sin cambios en la penetración-aspiración. Complementa con una evaluación instrumental.</div>
 </section>
@@ -221,6 +270,7 @@ tr.remeasure td{background:var(--accent-soft)}
 <tr><td>Volumen</td><td>repeticiones × series × días × semanas (× 2 si se entrenan ambos sitios)</td></tr>
 <tr><td>Éxito de sesión</td><td>ensayos logrados ÷ ensayos totales × 100</td></tr>
 <tr><td>Feedback desvanecido</td><td>interpolación lineal entre % inicial y final a lo largo de las semanas</td></tr>
+<tr><td>Percentil de referencia</td><td>MIP anterior ubicada entre los percentiles publicados del grupo de edad (Marín-Bernard 2024)</td></tr>
 <tr><td>Cambio</td><td>reevaluación − línea base (kPa y %)</td></tr>
 </table>
 </section>
@@ -233,6 +283,7 @@ tr.remeasure td{background:var(--accent-soft)}
 <li>Drulia T, et al. Tongueometer vs IOPI in typically aging adults. JSLHR 2024. <a href="https://doi.org/10.1044/2023_JSLHR-23-00488" target="_blank" rel="noopener">DOI</a></li>
 <li>Kao SH, et al. Tongue resistance and strengthening exercises in frail older adults with MCI. J Oral Rehabil 2026. <a href="https://doi.org/10.1111/joor.70087" target="_blank" rel="noopener">DOI</a></li>
 <li>Kleim JA, Jones TA. Principles of experience-dependent neural plasticity. JSLHR 2008. <a href="https://doi.org/10.1044/1092-4388(2008/018)" target="_blank" rel="noopener">DOI</a></li>
+<li>Marín-Bernard E, Ruiz-López MD, Gómez-Pozo B, Artacho R. Maximum anterior tongue strength and maximum lip strength in healthy Spanish adults: reference values. Dysphagia 2024. <a href="https://doi.org/10.1007/s00455-024-10670-w" target="_blank" rel="noopener">DOI</a></li>
 <li>Maas E, et al. Principles of motor learning in treatment of motor speech disorders. AJSLP 2008. <a href="https://doi.org/10.1044/1058-0360(2008/025)" target="_blank" rel="noopener">DOI</a></li>
 <li>Robbins J, et al. The effects of lingual exercise on swallowing in older adults. J Am Geriatr Soc 2005. <a href="https://doi.org/10.1111/j.1532-5415.2005.53467.x" target="_blank" rel="noopener">DOI</a></li>
 <li>Robbins J, et al. The effects of lingual exercise in stroke patients with dysphagia. Arch Phys Med Rehabil 2007. <a href="https://doi.org/10.1016/j.apmr.2006.11.002" target="_blank" rel="noopener">DOI</a></li>
@@ -336,12 +387,13 @@ function renderPlan(){
   $('#planFlags').innerHTML=flags;
   // table
   let head='<tr><th>Semana</th><th>Carga</th>'+sites.map(s=>`<th>MIP vigente ${s==='mipA'?'ant.':'post.'} (kPa)</th><th>Meta ${s==='mipA'?'ant.':'post.'} (kPa)</th>`).join('')+'<th>Nota</th></tr>';
-  let rows='', cur={...base};
+  let rows='', cur={...base}; const series={}; sites.forEach(x=>series[x]=[]);
   for(let w=1;w<=weeks;w++){
     const isRem=(w>1)&&((w-1)%rem===0);
     if(isRem) sites.forEach(s=>{const v=num((state.remeas||{})[s+'_'+w]);if(v)cur[s]=v});
     const pct=loadFor(proto,w,weeks,fixed);
     let cells='';
+    sites.forEach(s=>series[s].push(cur[s]?cur[s]*pct/100:null));
     sites.forEach(s=>{
       const inp=isRem?`<input type="number" step="0.1" class="remIn" data-k="${s}_${w}" value="${esc((state.remeas||{})[s+'_'+w]||'')}" placeholder="${cur[s]?fmt(cur[s]):'nueva MIP'}" aria-label="Nueva MIP semana ${w}" style="max-width:120px">`:fmt(cur[s]);
       cells+=`<td>${inp}</td><td><b>${cur[s]?fmt(cur[s]*pct/100):'—'}</b></td>`;
@@ -351,6 +403,7 @@ function renderPlan(){
   const maint=num($('#pMaint').value);
   if(maint) rows+=`<tr><td colspan="${3+sites.length*2}"><b>Después del alta:</b> refuerzo con ${maint} sesión${maint>1?'es':''} semanal${maint>1?'es':''} a la última carga, y remedición mensual.</td></tr>`;
   $('#planTable').innerHTML=head+rows;
+  renderPlanChart(series,weeks);
   $$('.remIn').forEach(i=>i.addEventListener('change',e=>{state.remeas=state.remeas||{};state.remeas[i.dataset.k]=i.value;save();renderPlan()}));
 }
 
@@ -375,6 +428,7 @@ function renderSess(){
     const pctVal=t.pct!=null?t.pct:'';
     list+=`<div class="trial-row"><div>${i+1}</div><input type="number" class="tPct" data-i="${i}" value="${esc(pctVal)}" placeholder="${esc($('#sPct').value)}" aria-label="Meta ensayo ${i+1}"><input type="number" step="0.1" class="tVal" data-i="${i}" value="${esc(t.val||'')}" aria-label="Presión ensayo ${i+1}"><div>${res}${j?` <span class="hint">meta ${fmt(j.tg)}</span>`:''}</div></div>`;
   });
+  renderSessChart();
   $('#trialList').innerHTML=state.trials.length?list:'<p class="hint">Agrega ensayos para registrar la sesión.</p>';
   const tg=sessTarget({});
   $('#sessKpi').innerHTML=`<div class="kpi"><div class="l">Meta actual</div><div class="v">${tg?fmt(tg):'—'} kPa</div></div>
@@ -413,8 +467,197 @@ function renderFU(){
     flags+=`<div class="flag ${u1<u0?'ok':'info'}">Uso de la MIP posterior al tragar: ${fmt(u0,0)} % → ${fmt(u1,0)} %. ${u1<u0?'La reserva funcional aumentó.':'La reserva funcional no aumentó.'}</div>`;
   }
   $('#fuTable').innerHTML=rows; $('#fuFlags').innerHTML=flags;
+  renderFUChart();
   $$('.fuIn').forEach(el=>el.addEventListener('change',()=>{state.fu[el.dataset.k]=el.value;save();renderFU()}));
 }
+
+
+/* ---------- Charts (SVG) ---------- */
+const C1='#0A6FB0', C2='#C2552D', INK='#14213D', MUTED='#6B7287', GRID='#E4DFD3';
+const svg=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}" style="max-width:${w}px;display:block;overflow:visible">${inner}</svg>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" fill="${o.fill||MUTED}" text-anchor="${o.a||'start'}" font-weight="${o.fw||400}">${esc(t)}</text>`;
+function niceMax(v){if(!v||v<=0)return 10;const step=v>60?20:(v>25?10:5);return Math.ceil(v/step)*step}
+
+/* Reference values: Marín-Bernard et al., Dysphagia 2024 (IOPI, best of 3, anterior). Percentiles P1,P5,P10,P20,P25,P50 by age group. */
+const REF=[
+ {k:'young',label:'18–39 años',min:18,max:39,p:[17.33,34,39,44,46.25,54.5],mean:54.05,sd:11.94},
+ {k:'mid',label:'40–59 años',min:40,max:59,p:[14.24,25.2,34.4,39.8,43,50],mean:50.15,sd:12.17},
+ {k:'old',label:'60 años o más',min:60,max:200,p:[8.10,15.25,20.5,32,34,43],mean:43.23,sd:15.5}
+];
+const PN=['P1','P5','P10','P20','P25','P50'];
+function pctPos(v,p){
+  if(v<p[0])return 'bajo el percentil 1';
+  for(let i=0;i<p.length-1;i++) if(v<p[i+1]) return `entre los percentiles ${PN[i].slice(1)} y ${PN[i+1].slice(1)}`;
+  return 'sobre el percentil 50 (mediana)';
+}
+function renderRef(){
+  const v=M('mipA'), age=num($('#edad').value);
+  const grp=age?REF.find(g=>age>=g.min&&age<=g.max):null;
+  const W=900,L=150,R=30,rowH=44,top=44;
+  const xmax=Math.max(90,niceMax((v||0)+5));
+  const X=k=>L+(W-L-R)*k/xmax;
+  const shades=['#E3EDF7','#C6DBEF','#9DC2E5','#6FA3D6','#3F82C4'];
+  const names=['Bajo P5','P5–P10','P10–P25','P25–P50','Sobre P50'];
+  let g='';
+  for(let t=0;t<=xmax;t+=10){g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${top-8}" y2="${top+REF.length*(rowH+14)}" stroke="${GRID}"/>`+T(X(t),top+REF.length*(rowH+14)+16,t,{a:'middle',fs:12})}
+  REF.forEach((r,i)=>{
+    const y=top+i*(rowH+14), b=[0,r.p[1],r.p[2],r.p[4],r.p[5],xmax];
+    const isG=grp&&grp.k===r.k;
+    g+=T(L-12,y+rowH/2+5,r.label,{a:'end',fs:14,fill:INK,fw:isG?700:400});
+    for(let j=0;j<5;j++){
+      const x0=X(b[j]),x1=X(b[j+1]);
+      g+=`<rect x="${x0+1}" y="${y}" width="${Math.max(0,x1-x0-2)}" height="${rowH}" rx="4" fill="${shades[j]}" opacity="${grp&&!isG?0.45:1}"><title>${r.label} · ${names[j]}: ${fmt(b[j])}–${j===4?'…':fmt(b[j+1])} kPa</title></rect>`;
+    }
+    g+=`<line x1="${X(r.p[5])}" x2="${X(r.p[5])}" y1="${y-3}" y2="${y+rowH+3}" stroke="${INK}" stroke-width="2"><title>Mediana ${r.label}: ${fmt(r.p[5])} kPa</title></line>`;
+    if(v!=null&&(!grp||isG)){
+      g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y-6}" y2="${y+rowH+6}" stroke="${C2}" stroke-width="3"/><circle cx="${X(v)}" cy="${y+rowH/2}" r="7" fill="${C2}" stroke="#fff" stroke-width="2"><title>Paciente: ${fmt(v)} kPa</title></circle>`;
+    }
+  });
+  if(v!=null){const gi=grp?REF.indexOf(grp):0;g+=T(X(v)+12,top+gi*(rowH+14)-8,`Paciente ${fmt(v)} kPa`,{fs:13,fill:INK,fw:700})}
+  g+=T(L+(W-L-R)/2,top+REF.length*(rowH+14)+36,'MIP anterior (kPa)',{a:'middle',fs:12});
+  const leg='<div class="legend">'+names.map((n,j)=>`<span><i class="sw" style="background:${shades[j]}"></i>${n}</span>`).join('')+`<span><i class="sw" style="background:${INK};width:3px"></i>Mediana</span><span><i class="sw" style="background:${C2};border-radius:50%"></i>Paciente</span></div>`;
+  $('#refChart').innerHTML=leg+svg(W,top+REF.length*(rowH+14)+44,g,'Percentiles de MIP anterior por grupo de edad con el valor del paciente');
+  let txt='';
+  if(v==null) txt='<div class="flag info">Ingresa la MIP anterior para ubicar al paciente.</div>';
+  else if(!grp) txt='<div class="flag info">Ingresa la edad para comparar con su grupo; mientras tanto se marca en los tres grupos.</div>';
+  else {
+    const pos=pctPos(v,grp.p), low=v<grp.p[1];
+    txt=`<div class="flag ${low?'warn':'info'}">MIP anterior de ${fmt(v)} kPa: ${pos} del grupo de ${grp.label} (mediana ${fmt(grp.p[5])} kPa; media ${fmt(grp.mean)} ± ${fmt(grp.sd)} kPa).${low?' Está bajo el percentil 5 de esa población de referencia.':''}</div>`;
+  }
+  if($('#device').value==='tongueometer') txt+='<div class="flag warn">Estos valores se obtuvieron con IOPI: no son comparables con Tongueometer.</div>';
+  $('#refText').innerHTML=txt+'<p class="hint">Población española: úsela como orientación hasta contar con valores chilenos. El estudio no publicó percentiles por sexo ni para la MIP posterior.</p>';
+}
+
+function renderPlanChart(series,weeks){
+  const keys=Object.keys(series).filter(k=>series[k].some(v=>v!=null));
+  if(!keys.length||!weeks){$('#planChart').innerHTML='<p class="hint">Ingresa la MIP en la pestaña 1 para ver el gráfico.</p>';return}
+  const W=900,H=280,L=50,R=120,Tp=20,B=40;
+  const all=keys.flatMap(k=>series[k]).filter(v=>v!=null), ymax=niceMax(Math.max(...all)*1.1);
+  const X=w=>L+(W-L-R)*(weeks===1?0.5:(w-1)/(weeks-1)), Y=v=>Tp+(H-Tp-B)*(1-v/ymax);
+  let g='';
+  for(let t=0;t<=ymax;t+=ymax/5){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${GRID}"/>`+T(L-8,Y(t)+4,fmt(t,0),{a:'end',fs:12})}
+  for(let w=1;w<=weeks;w++) g+=T(X(w),H-B+18,w,{a:'middle',fs:12});
+  g+=T(L+(W-L-R)/2,H-4,'Semana',{a:'middle',fs:12});
+  const lab={mipA:'Anterior',mipP:'Posterior'}, col={mipA:C1,mipP:C2};
+  const ends=[];
+  keys.forEach(k=>{
+    const pts=series[k].map((v,i)=>v==null?null:[X(i+1),Y(v)]).filter(Boolean);
+    g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col[k]}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    series[k].forEach((v,i)=>{if(v!=null)g+=`<circle cx="${X(i+1)}" cy="${Y(v)}" r="6" fill="${k==='mipA'?col[k]:'#fff'}" stroke="${col[k]}" stroke-width="2.5"><title>${lab[k]} · semana ${i+1}: meta ${fmt(v)} kPa</title></circle><circle cx="${X(i+1)}" cy="${Y(v)}" r="14" fill="transparent"><title>${lab[k]} · semana ${i+1}: meta ${fmt(v)} kPa</title></circle>`});
+    const last=series[k][series[k].length-1]; if(last!=null) ends.push({k,y:Y(last),v:last});
+  });
+  ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<18) ends[i].y=ends[i-1].y+18;
+  ends.forEach(e=>g+=T(W-R+12,e.y+4,`${lab[e.k]} ${fmt(e.v)}`,{fs:13,fill:INK,fw:600}));
+  g+=T(L,12,'kPa',{fs:12});
+  $('#planChart').innerHTML=svg(W,H,g,'Meta de entrenamiento en kPa por semana');
+}
+
+function renderSessChart(){
+  const pts=state.trials.map((t,i)=>({i,j:judge(t)})).filter(o=>o.j);
+  const box=$('#sessChartBox');
+  if(!pts.length){box.style.display='none';return}
+  box.style.display='block';
+  const n=state.trials.length, W=900,H=260,L=50,R=20,Tp=20,B=40;
+  const bandP=(num($('#sBand').value)||10)/100, mode=$('#sMode').value;
+  const ymax=niceMax(Math.max(...pts.map(o=>Math.max(o.j.v,o.j.tg*(1+bandP))))*1.1);
+  const X=i=>L+(W-L-R)*(n===1?0.5:(i+0.5)/n), Y=v=>Tp+(H-Tp-B)*(1-v/ymax), bw=Math.min(60,(W-L-R)/n*0.8);
+  let g='';
+  for(let t=0;t<=ymax;t+=ymax/5){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${GRID}"/>`+T(L-8,Y(t)+4,fmt(t,0),{a:'end',fs:12})}
+  pts.forEach(({i,j})=>{
+    const lo=j.tg*(1-bandP), hi=j.tg*(1+bandP);
+    g+=`<rect x="${X(i)-bw/2}" y="${Y(hi)}" width="${bw}" height="${Y(lo)-Y(hi)}" fill="${C2}" opacity=".14"/>`;
+    g+=`<line x1="${X(i)-bw/2}" x2="${X(i)+bw/2}" y1="${Y(j.tg)}" y2="${Y(j.tg)}" stroke="${C2}" stroke-width="2"/>`;
+    const tip=`Ensayo ${i+1}: ${fmt(j.v)} kPa · meta ${fmt(j.tg)} kPa · ${j.ok?'logrado':'no logrado'}`;
+    g+=j.ok?`<circle cx="${X(i)}" cy="${Y(j.v)}" r="7" fill="${C1}" stroke="#fff" stroke-width="2"><title>${tip}</title></circle>`
+           :`<circle cx="${X(i)}" cy="${Y(j.v)}" r="6" fill="#fff" stroke="${C1}" stroke-width="2.5"><title>${tip}</title></circle>`;
+    g+=`<circle cx="${X(i)}" cy="${Y(j.v)}" r="14" fill="transparent"><title>${tip}</title></circle>`;
+    if(n<=30) g+=T(X(i),H-B+18,i+1,{a:'middle',fs:11});
+  });
+  g+=T(L+(W-L-R)/2,H-4,'Ensayo',{a:'middle',fs:12})+T(L,12,'kPa',{fs:12});
+  const leg=`<div class="legend"><span><i class="sw" style="background:${C1};border-radius:50%"></i>Logrado</span><span><i class="sw" style="border:2.5px solid ${C1};border-radius:50%;background:#fff"></i>No logrado</span><span><i class="sw" style="background:${C2};height:3px"></i>Meta</span><span><i class="sw" style="background:${C2};opacity:.25"></i>Banda ±${fmt(bandP*100,0)} %${mode==='min'?' (referencia)':''}</span></div>`;
+  $('#sessChart').innerHTML=leg+svg(W,H,g,'Presión de cada ensayo frente a la meta y la banda de feedback');
+}
+
+function renderFUChart(){
+  const keys=['mipA','mipP','swN','swE'];
+  const d=keys.map(k=>({k,b:M(k),f:num(state.fu[k])})).filter(o=>o.b!=null||o.f!=null);
+  if(!d.length){$('#fuChart').innerHTML='<p class="hint">Sin datos aún.</p>';return}
+  const W=900,H=280,L=50,R=20,Tp=24,B=48;
+  const ymax=niceMax(Math.max(...d.flatMap(o=>[o.b||0,o.f||0]))*1.12);
+  const gw=(W-L-R)/d.length, bw=Math.min(70,gw*0.32), Y=v=>Tp+(H-Tp-B)*(1-v/ymax);
+  let g='';
+  for(let t=0;t<=ymax;t+=ymax/5){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="${GRID}"/>`+T(L-8,Y(t)+4,fmt(t,0),{a:'end',fs:12})}
+  const bar=(x,v,c,lbl)=>{if(v==null)return '';const y=Y(v),h=Y(0)-y;return `<path d="M${x},${Y(0)} V${y+4} Q${x},${y} ${x+4},${y} H${x+bw-4} Q${x+bw},${y} ${x+bw},${y+4} V${Y(0)} Z" fill="${c}"><title>${lbl}: ${fmt(v)} kPa</title></path>`+T(x+bw/2,y-6,fmt(v),{a:'middle',fs:12,fill:INK,fw:600})};
+  d.forEach((o,i)=>{
+    const cx=L+gw*(i+0.5);
+    g+=bar(cx-bw-1,o.b,C1,LABELS[o.k]+' · línea base')+bar(cx+1,o.f,C2,LABELS[o.k]+' · reevaluación');
+    g+=T(cx,H-B+20,LABELS[o.k],{a:'middle',fs:12,fill:INK});
+    if(o.b!=null&&o.f!=null){const dd=o.f-o.b;g+=T(cx,H-B+36,(dd>0?'+':'')+fmt(dd)+' kPa',{a:'middle',fs:12,fw:600,fill:dd>=0?'#1F7A3A':C2})}
+  });
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="${MUTED}"/>`;
+  const leg=`<div class="legend"><span><i class="sw" style="background:${C1}"></i>Línea base</span><span><i class="sw" style="background:${C2}"></i>Reevaluación</span></div>`;
+  $('#fuChart').innerHTML=leg+svg(W,H,g,'Comparación de presiones entre línea base y reevaluación');
+}
+
+/* ---------- Biofeedback simulator ---------- */
+const sim={p:0,press:false,holdT:0,peak:0,hist:[],last:performance.now(),cv:null,ctx:null,raf:0};
+function simParams(){
+  const mip=num($('#sMip').value)||40, pct=num($('#sPct').value)||80, band=(num($('#sBand').value)||10)/100;
+  return{mip,tg:mip*pct/100,band,mode:$('#sMode').value,fb:$('#simFb').value};
+}
+function simReached(P){return P.mode==='min'?sim.p>=P.tg:Math.abs(sim.p-P.tg)<=P.tg*P.band}
+function simDown(e){if(e)e.preventDefault();if(sim.press)return;sim.press=true;sim.holdT=0;sim.peak=0;$('#simPress').classList.add('active');$('#simResult').innerHTML=''}
+function simUp(){
+  if(!sim.press)return;sim.press=false;$('#simPress').classList.remove('active');
+  const P=simParams(), pk=sim.peak;
+  if(pk<1)return;
+  const ok=P.mode==='min'?pk>=P.tg:Math.abs(pk-P.tg)<=P.tg*P.band, dev=(pk-P.tg)/P.tg*100;
+  if(P.fb!=='none') $('#simResult').innerHTML=`<div class="flag ${ok?'ok':'warn'}">Pico: <b>${fmt(pk)} kPa</b> (${fmt(pk/P.mip*100,0)} % de la MIP) · meta ${fmt(P.tg)} kPa · ${ok?'logrado':(dev<0?'bajo':'sobre')+' '+fmt(Math.abs(dev),0)+' %'}</div>`;
+  else $('#simResult').innerHTML='<div class="flag info">Intento registrado sin información para el paciente. Pídale que estime cuánto apretó.</div>';
+  if($('#simLog').value==='yes'){state.trials.push({val:pk.toFixed(1),pct:null});save();renderSess()}
+}
+function simLoop(now){
+  const dt=Math.min(0.05,(now-sim.last)/1000);sim.last=now;
+  const P=simParams();
+  if(sim.press){sim.holdT+=dt;const goal=P.mip*Math.min(1,0.15+0.85*sim.holdT/2.2);sim.p+=(goal-sim.p)*Math.min(1,dt*4)+ (Math.random()-.5)*0.25}
+  else sim.p+=(0-sim.p)*Math.min(1,dt*6);
+  sim.p=Math.max(0,Math.min(P.mip*1.02,sim.p)); if(sim.press)sim.peak=Math.max(sim.peak,sim.p);
+  sim.hist.push([now,sim.p]); while(sim.hist.length&&now-sim.hist[0][0]>8000)sim.hist.shift();
+  drawSim(P,now);
+  sim.raf=requestAnimationFrame(simLoop);
+}
+function drawSim(P,now){
+  const cv=$('#simCanvas'); if(!cv||!cv.offsetWidth)return;
+  const dpr=window.devicePixelRatio||1, w=cv.offsetWidth, h=cv.offsetHeight;
+  if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr}
+  const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+  const L=44,Rr=10,Tt=12,Bb=26, ymax=niceMax(P.mip*1.1);
+  const Y=v=>Tt+(h-Tt-Bb)*(1-v/ymax), X=t=>L+(w-L-Rr)*(1-(now-t)/8000);
+  c.font='12px Inter, Arial'; c.fillStyle=MUTED; c.strokeStyle=GRID; c.lineWidth=1;
+  for(let v=0;v<=ymax;v+=ymax/5){c.beginPath();c.moveTo(L,Y(v));c.lineTo(w-Rr,Y(v));c.stroke();c.textAlign='right';c.fillText(fmt(v,0),L-6,Y(v)+4)}
+  c.textAlign='center';c.fillText('últimos 8 segundos',L+(w-L-Rr)/2,h-6);
+  const show=P.fb==='cont';
+  $('#simScreen').classList.toggle('hidden-screen',!show); $('#simMeter').classList.toggle('hidden-screen',!show);
+  c.fillStyle='rgba(194,85,45,0.15)'; c.fillRect(L,Y(P.tg*(1+P.band)),w-L-Rr,Y(P.tg*(1-P.band))-Y(P.tg*(1+P.band)));
+  c.strokeStyle=C2;c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(L,Y(P.tg));c.lineTo(w-Rr,Y(P.tg));c.stroke();c.setLineDash([]);
+  c.fillStyle=C2;c.textAlign='left';c.fillText('Meta '+fmt(P.tg)+' kPa',L+6,Y(P.tg)-6);
+  c.strokeStyle=C1;c.lineWidth=2.5;c.beginPath();sim.hist.forEach(([t,v],i)=>{i?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v))});c.stroke();
+  // meter
+  const pctH=v=>Math.min(100,v/ymax*100);
+  $('#simLvl').style.height=pctH(sim.p)+'%';
+  $('#simTgt').style.bottom=pctH(P.tg)+'%';
+  const bl=pctH(P.tg*(1-P.band)), bh=pctH(P.tg*(1+P.band)); $('#simBand').style.bottom=bl+'%'; $('#simBand').style.height=(bh-bl)+'%';
+  $('#simVal').textContent=fmt(sim.p);
+  const on=simReached(P); $('#simLight').classList.toggle('on',on); $('#simLightTxt').textContent=on?'Meta alcanzada':'Meta no alcanzada';
+}
+(function initSim(){
+  const b=$('#simPress');
+  b.addEventListener('pointerdown',e=>{b.setPointerCapture&&b.setPointerCapture(e.pointerId);simDown(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,simUp));
+  document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat)return;if(!$('#t4').classList.contains('active'))return;const tg=e.target;if(tg.matches('input,select,textarea')||(tg.tagName==='BUTTON'&&tg!==b))return;simDown(e)});
+  document.addEventListener('keyup',e=>{if(e.code==='Space'&&sim.press){e.preventDefault();simUp()}});
+  sim.raf=requestAnimationFrame(simLoop);
+})();
 
 /* Persistence */
 function collect(){
@@ -431,7 +674,7 @@ function apply(d){
   state.trials=d.trials||[]; state.fu=d.fu||{}; state.remeas=d.remeas||{};
 }
 function syncSessMip(force){const p=M('mipP');if(p&&(force||!$('#sMip').value))$('#sMip').value=p}
-function renderAll(){renderMed();renderRes();renderPlan();renderSess();renderFade();renderFU()}
+function renderAll(){renderMed();renderRef();renderRes();renderPlan();renderSess();renderFade();renderFU()}
 
 document.addEventListener('input',e=>{
   if(e.target.matches('.tPct,.tVal,.fuIn,.remIn'))return;
