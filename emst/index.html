@@ -201,7 +201,7 @@ svg text{font-family:Inter,Arial,sans-serif}
 <tr><td>% del predicho</td><td>Valor medido ÷ esperado × 100</td></tr>
 <tr><td>Carga</td><td>Presión máxima vigente × % de carga, limitada al rango del equipo</td></tr>
 <tr><td>Volumen</td><td>respiraciones × series × días × semanas</td></tr>
-<tr><td>Adherencia</td><td>series registradas ÷ series indicadas × 100</td></tr>
+<tr><td>Adherencia</td><td>series completadas ÷ (días con registro × series indicadas) × 100</td></tr>
 <tr><td>Cambio</td><td>reevaluación − línea base (cmH₂O y %)</td></tr>
 </table>
 </section>
@@ -392,7 +392,7 @@ function renderAdh(){
     let s=0,c=0,row='';
     for(let d=1;d<=days;d++){const k=w+'_'+d, v=state.adh[k]??'';const n=num(v);if(n!=null){s+=Math.min(n,sets);c++}
       row+=`<td><input type="number" min="0" max="${sets}" class="adhIn" data-k="${k}" value="${esc(v)}" aria-label="Semana ${w} día ${d}, series completadas"></td>`}
-    const pct=c?s/(days*sets)*100:null; wk.push(pct); if(c){tot+=days*sets;done+=s}
+    const pct=c?s/(c*sets)*100:null; wk.push(pct); if(c){tot+=c*sets;done+=s}
     h+=`<tr><td>${w}</td>${row}<td><b>${pct==null?'—':fmt(pct)+' %'}</b></td></tr>`;
   }
   $('#adhTable').innerHTML=h;
