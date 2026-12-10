@@ -2,7 +2,7 @@
 title: "Resources"
 permalink: /en/resources/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 Academic, professional and educational resources supporting clinical practice, teaching and health education. The linked materials are available in Spanish.

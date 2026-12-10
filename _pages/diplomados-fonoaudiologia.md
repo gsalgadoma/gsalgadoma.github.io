@@ -2,7 +2,7 @@
 title: "Postgrados en Fonoaudiología en Chile"
 permalink: /diplomados-fonoaudiologia/
 excerpt: "Directorio de diplomados y magísteres vinculados con la fonoaudiología ofrecidos por universidades chilenas."
-author_profile: true
+author_profile: false
 ---
 
 <style>
@@ -12,7 +12,7 @@ author_profile: true
 .dip-toolbar{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:.65rem;margin:1.25rem 0}
 .dip-toolbar input,.dip-toolbar select{width:100%;border:1px solid var(--global-border-color);border-radius:6px;background:var(--global-bg-color);color:var(--global-text-color);padding:.62rem .7rem;font:inherit}
 .dip-summary{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin:.6rem 0 1rem;font-size:.82rem}
-.dip-reset{border:0;background:none;color:#2a5db0;padding:0;font:inherit;font-weight:700;cursor:pointer}
+.dip-reset{border:0;background:none;color:var(--g-accent);padding:0;font:inherit;font-weight:700;cursor:pointer}
 .dip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.9rem}
 .dip-card{display:flex;flex-direction:column;border:1px solid var(--global-border-color);border-radius:8px;padding:1rem;background:var(--global-bg-color)}
 .dip-card[hidden]{display:none}
@@ -22,7 +22,7 @@ author_profile: true
 .dip-tag{border:1px solid var(--global-border-color);border-radius:999px;padding:.12rem .48rem;font-size:.7rem;font-weight:600}
 .dip-card p{font-size:.84rem;margin:.1rem 0 .8rem;flex-grow:1}
 .dip-status{font-size:.77rem;font-weight:700;margin-bottom:.55rem}
-.dip-link{display:inline-block;align-self:flex-start;background:#2a5db0;color:#fff!important;padding:7px 13px;border-radius:4px;font-size:.8rem;font-weight:700;text-decoration:none!important}
+.dip-link{display:inline-block;align-self:flex-start;background:var(--g-accent);color:#fff!important;padding:7px 13px;border-radius:4px;font-size:.8rem;font-weight:700;text-decoration:none!important}
 .dip-empty{display:none;border:1px dashed var(--global-border-color);border-radius:8px;padding:1rem;margin-top:1rem}
 .dip-method{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--global-border-color);font-size:.8rem;opacity:.85}
 @media(max-width:760px){.dip-toolbar{grid-template-columns:1fr 1fr}.dip-search{grid-column:1/-1}}

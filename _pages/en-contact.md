@@ -2,7 +2,7 @@
 title: "Contact"
 permalink: /en/contact/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 For research collaboration, teaching and professional enquiries:

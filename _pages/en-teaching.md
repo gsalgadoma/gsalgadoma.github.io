@@ -2,7 +2,7 @@
 title: "Teaching"
 permalink: /en/teaching/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 My teaching connects knowledge, reasoning and practice through clinical problems, data, evidence and real health situations. The aim is to help students and professionals make informed decisions.

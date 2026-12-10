@@ -13,11 +13,13 @@ layout: default
 {% endif %}
 
 <div id="main" role="main">
-  {% include sidebar.html %}
 
   <div class="archive">
     {% unless page.header.overlay_color or page.header.overlay_image %}
-      <h1 class="page__title">{{ page.title }}</h1>
+      <header class="gsm-pagehead">
+        <h1 class="page__title">{{ page.title }}</h1>
+        {% if page.excerpt %}<p class="gsm-pagelead">{{ page.excerpt | markdownify | strip_html | strip }}</p>{% endif %}
+      </header>
     {% endunless %}
     {{ content }}
   </div>

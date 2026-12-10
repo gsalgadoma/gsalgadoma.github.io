@@ -1,7 +1,7 @@
 ---
 title: "Documentos profesionales"
 permalink: /recursos-profesionales/
-author_profile: true
+author_profile: false
 ---
 
 <style>
@@ -13,7 +13,7 @@ author_profile: true
 .prof-card h3 { font-size: 1rem; margin: 0 0 0.4rem; }
 .prof-card p { margin: 0 0 0.75rem; font-size: 0.86rem; }
 .prof-kicker { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.35rem; opacity: 0.75; }
-.prof-button { display: inline-block; background: #2a5db0; color: #fff !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; }
+.prof-button { display: inline-block; background: var(--g-accent); color: var(--g-on-accent) !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; }
 </style>
 
 <div class="prof-resources">

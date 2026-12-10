@@ -21,7 +21,7 @@
 .site-language-switch { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .55rem; border: 1px solid var(--global-border-color); border-radius: 999px; white-space: nowrap; }
 .greedy-nav .site-language-switch a { margin: 0; padding: .1rem .15rem; font-size: .75rem; line-height: 1.4; }
 .site-language-switch a[aria-current="true"] { font-weight: 800; text-decoration: underline; text-underline-offset: .2rem; }
-.site-language-switch a:focus-visible { outline: 2px solid #2a5db0; outline-offset: 3px; }
+.site-language-switch a:focus-visible { outline: 2px solid var(--g-accent); outline-offset: 3px; }
 </style>
 
 <div class="masthead">
@@ -31,7 +31,7 @@
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ home_url | relative_url }}">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
+          {% for link in navigation_links %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
             {% else %}

@@ -2,7 +2,7 @@
 title: "Publications"
 permalink: /en/publications/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 My academic output spans speech-language pathology, rehabilitation, critical care, clinical epidemiology and public health.

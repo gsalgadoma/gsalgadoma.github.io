@@ -1,6 +1,14 @@
 <!-- start custom footer snippets -->
 
-<a href="/sitemap/">Sitemap</a>
+<ul class="gsm-footer-links">
+  <li><a href="mailto:{{ site.author.email }}">Correo</a></li>
+  <li><a href="{{ site.author.orcid }}" rel="noopener">ORCID</a></li>
+  <li><a href="{{ site.author.googlescholar }}" rel="noopener">Google Scholar</a></li>
+  <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" rel="noopener">LinkedIn</a></li>
+  <li><a href="https://instagram.com/{{ site.author.instagram }}" rel="noopener">Instagram</a></li>
+  <li><a href="https://github.com/{{ site.author.github }}" rel="noopener">GitHub</a></li>
+  <li><a href="/sitemap/">Mapa del sitio</a></li>
+</ul>
 
 <!-- Support for MatJax -->
 <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>

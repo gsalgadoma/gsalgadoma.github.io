@@ -2,7 +2,7 @@
 title: "CV"
 permalink: /en/cv/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 Speech-Language Pathologist with a Master's degree in Epidemiology. My career integrates adult rehabilitation, critical care, university teaching, applied research, public health and professional leadership.
