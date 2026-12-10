@@ -1,0 +1,159 @@
+{% include base_path %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign n_articulos = site.publications | where: "category", "manuscripts" | size %}
+{% assign n_docs = site.publications | where: "category", "books" | size %}
+{% assign n_congresos = site.publications | where: "category", "conferences" | size %}
+{% assign charlas = site.talks | sort: "date" | reverse %}
+{% assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="{{ base_path }}/assets/css/home.css">
+
+<div class="gsm">
+
+<section class="gsm-hero" id="inicio">
+  <div class="gsm-hero__text">
+    <p class="gsm-kicker">Fonoaudiólogo · Epidemiólogo · Académico</p>
+    <h1 class="gsm-h1">Gabriel Salgado Maldonado</h1>
+    <p class="gsm-lead">Integro clínica, investigación, docencia y salud pública para una atención más segura, oportuna y basada en evidencia en personas con condiciones complejas de comunicación, deglución y vía aérea.</p>
+    <div class="gsm-ctas">
+      <a class="gsm-btn gsm-btn--primary" href="{{ base_path }}/diplomados-fonoaudiologia/">Diplomados →</a>
+      <a class="gsm-btn" href="#publicaciones">Ver publicaciones</a>
+    </div>
+    <div class="gsm-chips">
+      <a class="gsm-chip" href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
+      <a class="gsm-chip" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="gsm-chip" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="gsm-chip" href="{{ base_path }}/cv/">CV</a>
+      <a class="gsm-chip" href="{{ base_path }}/contact/">Contacto</a>
+    </div>
+  </div>
+  <div class="gsm-hero__photo">
+    <div class="gsm-photo">
+      <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="Gabriel Salgado Maldonado" width="300" height="380">
+    </div>
+  </div>
+</section>
+
+<section class="gsm-metrics" aria-label="Cifras">
+  <div class="gsm-card gsm-metric"><strong>15+</strong><span>años de trayectoria clínica y académica</span></div>
+  <div class="gsm-card gsm-metric"><strong>{{ n_articulos }}</strong><span>artículos científicos</span></div>
+  <div class="gsm-card gsm-metric"><strong>{{ site.talks | size }}</strong><span>charlas y presentaciones</span></div>
+  <div class="gsm-card gsm-metric"><strong>2</strong><span>diplomados que dirige</span></div>
+</section>
+
+<section class="gsm-section">
+  <h2 class="gsm-h2">Áreas de trabajo</h2>
+  <div class="gsm-grid3">
+    <div class="gsm-card gsm-area">
+      <div class="gsm-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v7M8 21c0-4 1.5-6 4-8 2.5 2 4 4 4 8"/><path d="M5 14c1.5-1 3-1 4 0M19 14c-1.5-1-3-1-4 0"/></svg></div>
+      <h3>Deglución y medicina intensiva</h3>
+      <p>Disfagia del adulto, vía aérea artificial, protección de la vía aérea, tos y rehabilitación en pacientes críticos.</p>
+    </div>
+    <div class="gsm-card gsm-area">
+      <div class="gsm-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+      <h3>Epidemiología clínica</h3>
+      <p>Investigación observacional, resultados en salud, síntesis de evidencia y evaluación de intervenciones.</p>
+    </div>
+    <div class="gsm-card gsm-area">
+      <div class="gsm-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div>
+      <h3>Salud pública y educación</h3>
+      <p>Brechas de atención, políticas sanitarias, formación universitaria y transferencia del conocimiento.</p>
+    </div>
+  </div>
+  <p class="gsm-more"><a href="{{ base_path }}/research/">Líneas de investigación y proyectos →</a></p>
+</section>
+
+<section class="gsm-section gsm-news" id="novedades">
+  <div class="gsm-news__side">
+    <h2 class="gsm-h2">Charlas recientes</h2>
+    <div class="gsm-card gsm-now">
+      <div class="gsm-label">Actualidad</div>
+      <ul>
+        <li>Presidente, Sociedad Chilena de Deglución y Alimentación (SOCHIDA)</li>
+        <li>Profesor Instructor, Escuela de Enfermería, Universidad de los Andes</li>
+        <li>Director, Diplomado en Deglutología del Adulto</li>
+        <li>Director, Diplomado de Fonoaudiología en Medicina Intensiva</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gsm-news__main">
+    <ol class="gsm-timeline">
+      {% for t in charlas limit: 5 %}
+      {% assign mi = t.date | date: "%-m" | minus: 1 %}
+      <li>
+        <div class="gsm-timeline__meta">{{ meses[mi] }} {{ t.date | date: "%Y" }}{% if t.location %} · {{ t.location }}{% endif %}</div>
+        <a class="gsm-timeline__title" href="{{ base_path }}{{ t.url }}">{{ t.title }}</a>
+        {% if t.venue %}<div class="gsm-timeline__venue">{{ t.venue }}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="gsm-more"><a href="{{ base_path }}/talks/">Todas las charlas →</a></p>
+  </div>
+</section>
+
+<section class="gsm-section" id="publicaciones">
+  <div class="gsm-pubhead">
+    <h2 class="gsm-h2">Publicaciones</h2>
+    <label class="gsm-search">Buscar por título, autor o revista
+      <input type="search" id="gsm-q" placeholder="p. ej. deglución, BMC, Gaete" autocomplete="off">
+    </label>
+  </div>
+  <div class="gsm-filters" role="group" aria-label="Filtrar publicaciones">
+    <button type="button" class="gsm-filter" data-filter="all" aria-pressed="true">Todas <span>({{ site.publications | size }})</span></button>
+    <button type="button" class="gsm-filter" data-filter="manuscripts" aria-pressed="false">Artículos <span>({{ n_articulos }})</span></button>
+    <button type="button" class="gsm-filter" data-filter="books" aria-pressed="false">Documentos técnicos <span>({{ n_docs }})</span></button>
+    <button type="button" class="gsm-filter" data-filter="conferences" aria-pressed="false">Congresos <span>({{ n_congresos }})</span></button>
+  </div>
+  <div class="gsm-pubs" id="gsm-pubs">
+    {% for p in pubs %}
+    {% case p.category %}
+      {% when "manuscripts" %}{% assign kind = "Artículo" %}
+      {% when "books" %}{% assign kind = "Documento técnico" %}
+      {% when "conferences" %}{% assign kind = "Congreso" %}
+      {% else %}{% assign kind = "Publicación" %}
+    {% endcase %}
+    {% if p.paperurl and p.paperurl != "" %}{% assign plink = p.paperurl | strip %}{% else %}{% assign plink = base_path | append: p.url %}{% endif %}
+    <article class="gsm-card gsm-pub" data-cat="{{ p.category }}" data-text="{{ p.title | append: ' ' | append: p.citation | append: ' ' | append: p.venue | strip_html | downcase | escape }}">
+      <div class="gsm-pub__year">{{ p.date | date: "%Y" }}</div>
+      <div class="gsm-pub__body">
+        <a class="gsm-pub__title" href="{{ base_path }}{{ p.url }}">{{ p.title }}</a>
+        {% if p.venue %}<div class="gsm-pub__venue">{{ p.venue }}</div>{% endif %}
+        <span class="gsm-tag">{{ kind }}</span>
+      </div>
+      <a class="gsm-pub__link" href="{{ plink }}"{% if p.paperurl and p.paperurl != "" %} target="_blank" rel="noopener"{% endif %}>Ver →</a>
+    </article>
+    {% endfor %}
+    <p class="gsm-empty" id="gsm-empty" hidden>No hay publicaciones que coincidan con la búsqueda.</p>
+  </div>
+  <div class="gsm-pubfoot">
+    <button type="button" class="gsm-btn" id="gsm-showall">Mostrar todas</button>
+    <a class="gsm-more-link" href="{{ base_path }}/publications/">Producción académica completa →</a>
+  </div>
+</section>
+
+<section class="gsm-section" id="recursos">
+  <h2 class="gsm-h2">Herramientas y recursos abiertos</h2>
+  <p class="gsm-sub">Recursos gratuitos para personas, familias, profesionales y estudiantes.</p>
+  <div class="gsm-grid3">
+    <a class="gsm-card gsm-res" href="{{ base_path }}/afasia/"><span class="gsm-label">Pacientes y familias</span><strong>Afasia</strong><span>Causas, perfiles, evaluación y rehabilitación, para personas, familias y profesionales.</span></a>
+    <a class="gsm-card gsm-res" href="{{ base_path }}/carnet-afasia/"><span class="gsm-label">Imprimible</span><strong>Carnet de comunicación y afasia</strong><span>Carnet personalizable para facilitar la comunicación en la vida cotidiana.</span></a>
+    <a class="gsm-card gsm-res" href="{{ base_path }}/carnet-traqueostomia/"><span class="gsm-label">Imprimible</span><strong>Carnet de traqueostomía</strong><span>Información esencial de la persona y su cánula, lista para imprimir.</span></a>
+    <a class="gsm-card gsm-res" href="{{ base_path }}/kit-alzheimer/"><span class="gsm-label">Familias</span><strong>Kit para familias · Alzheimer</strong><span>Material sobre comunicación, deglución y perfil personal.</span></a>
+    <a class="gsm-card gsm-res" href="{{ base_path }}/estudio-afasia/"><span class="gsm-label">Estudiantes</span><strong>Laboratorio de afasia</strong><span>Guía interactiva sobre afasia adquirida y afasia progresiva primaria.</span></a>
+    <a class="gsm-card gsm-res" href="{{ base_path }}/emst/"><span class="gsm-label">Profesionales</span><strong>Calculadoras EMST e IOPI</strong><span>Herramientas docentes para entrenamiento de músculos respiratorios y lingual.</span></a>
+  </div>
+  <p class="gsm-more"><a href="{{ base_path }}/recursos/">Todos los recursos →</a></p>
+</section>
+
+<section class="gsm-band" id="diplomados">
+  <div>
+    <h2>Diplomados de formación avanzada</h2>
+    <p>Deglutología del Adulto · Fonoaudiología en Medicina Intensiva — Universidad de los Andes.</p>
+  </div>
+  <a class="gsm-band__btn" href="{{ base_path }}/diplomados-fonoaudiologia/">Conocer los programas →</a>
+</section>
+
+</div>
+
+<script src="{{ base_path }}/assets/js/home.js" defer></script>
