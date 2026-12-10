@@ -67,7 +67,7 @@ author_profile: false
         {% if post.venue %}{{ post.venue }}{% endif %}
         {% if post.location %} · {{ post.location }}{% endif %}
       </div>
-      <p class="teaching-summary">{{ post.content | strip_html | strip_newlines | truncate: 230 }}</p>
+      <p class="teaching-summary">{{ post.content | strip_html | normalize_whitespace | truncate: 230 }}</p>
       <a class="teaching-link" href="{{ post.url | relative_url }}">Ver ficha del curso →</a>
     </article>
   {% endfor %}
