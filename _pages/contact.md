@@ -1,7 +1,7 @@
 ---
 title: "Contacto"
 permalink: /contact/
-author_profile: true
+author_profile: false
 ---
 
 - Email: gsalgadom@uandes.cl

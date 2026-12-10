@@ -2,7 +2,7 @@
 title: "Fonoaudiología y enfermedad de Alzheimer"
 permalink: /alzheimer-fonoaudiologia/
 excerpt: "Guía basada en evidencia para familias, cuidadores y profesionales sobre comunicación, lenguaje y deglución en la enfermedad de Alzheimer."
-author_profile: true
+author_profile: false
 ---
 
 <style>
@@ -12,7 +12,7 @@ author_profile: true
 .alz-hero h1{font-size:1.55rem;margin:.1rem 0 .55rem}.alz-lead{font-size:1.06rem;margin:0;max-width:760px}.alz-badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}.alz-badge{font-size:.76rem;font-weight:700;padding:.28rem .55rem;border:1px solid var(--global-border-color);border-radius:999px;background:var(--global-bg-color)}
 .alz-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.4rem}.alz-nav a{display:inline-block;padding:.48rem .72rem;border-radius:7px;border:1px solid var(--global-border-color);text-decoration:none!important;font-size:.83rem;font-weight:650}
 .alz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:.85rem;margin:1rem 0}.alz-card{border:1px solid var(--global-border-color);border-radius:10px;padding:1rem;background:var(--global-bg-color)}.alz-card h3{margin:.05rem 0 .45rem}.alz-card p:last-child{margin-bottom:0}.alz-kicker{display:block;text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;font-weight:750;opacity:.7;margin-bottom:.3rem}
-.alz-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:1rem 0}.alz-stat{border-left:4px solid #2a5db0;padding:.75rem .9rem;background:rgba(42,93,176,.06);border-radius:5px}.alz-stat strong{display:block;font-size:1.25rem;line-height:1.25}.alz-stat span{font-size:.8rem;opacity:.82}
+.alz-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin:1rem 0}.alz-stat{border-left:4px solid var(--g-accent);padding:.75rem .9rem;background:rgba(42,93,176,.06);border-radius:5px}.alz-stat strong{display:block;font-size:1.25rem;line-height:1.25}.alz-stat span{font-size:.8rem;opacity:.82}
 .alz-callout{padding:.9rem 1rem;border-radius:8px;background:rgba(42,93,176,.07);border:1px solid rgba(42,93,176,.2);margin:1rem 0}.alz-warning{padding:.9rem 1rem;border-radius:8px;background:rgba(180,90,20,.07);border:1px solid rgba(180,90,20,.22);margin:1rem 0}.alz-check{padding-left:1.15rem}.alz-check li{margin-bottom:.38rem}
 .alz-table-wrap{overflow-x:auto;margin:1rem 0}.alz-table{width:100%;border-collapse:collapse;font-size:.85rem}.alz-table th,.alz-table td{padding:.6rem;border:1px solid var(--global-border-color);vertical-align:top}.alz-table th{text-align:left;background:rgba(42,93,176,.06)}
 .alz-ref{padding:.9rem 0;border-bottom:1px solid var(--global-border-color)}.alz-ref:last-child{border-bottom:0}.alz-ref-title{font-weight:700}.alz-ref-meta{font-size:.8rem;opacity:.75}.alz-ref p{margin:.35rem 0}.alz-link{display:inline-block;margin-top:.2rem;font-size:.82rem;font-weight:700}.alz-small{font-size:.79rem;opacity:.8}.alz-top{font-size:.8rem;text-align:right;margin-top:1rem}

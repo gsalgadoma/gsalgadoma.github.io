@@ -2,7 +2,7 @@
 title: "Leadership and Outreach"
 permalink: /en/leadership/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 My leadership work aims to strengthen speech-language pathology, advanced professional education and interdisciplinary care by connecting scientific societies, universities, clinical practice and health system needs.

@@ -2,7 +2,7 @@
 title: "Research"
 permalink: /en/research/
 lang: en
-author_profile: true
+author_profile: false
 ---
 
 My research connects clinically relevant questions with rigorous epidemiological methods to inform patient care, professional education and health decisions.

@@ -2,7 +2,7 @@
 title: "Gabriel Salgado Maldonado"
 permalink: /en/
 lang: en
-author_profile: true
+author_profile: false
 redirect_from:
   - /en/about/
 ---

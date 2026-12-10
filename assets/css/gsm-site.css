@@ -1,0 +1,171 @@
+/* Diseño unificado del sitio (mismo lenguaje visual que la portada).
+   Se carga en todas las páginas desde _includes/head/custom.html. */
+:root {
+  --g-accent: #0e7490;
+  --g-on-accent: #ffffff;
+  --g-soft: rgba(14, 116, 144, 0.12);
+  --g-card: #ffffff;
+  --g-border: #e3e7ee;
+  --g-muted: #4b5565;
+  --g-chip: #eef1f5;
+  --g-radius: 16px;
+  --g-head: "Space Grotesk", var(--global-font-family, system-ui, sans-serif);
+}
+html[data-theme="dark"] {
+  --g-accent: #5fd3e6;
+  --g-on-accent: #06202a;
+  --g-soft: rgba(95, 211, 230, 0.14);
+  --g-card: rgba(255, 255, 255, 0.04);
+  --g-border: rgba(255, 255, 255, 0.14);
+  --g-muted: #a3afc0;
+  --g-chip: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Barra superior ---------- */
+.masthead { border-bottom: 1px solid var(--g-border); }
+.masthead__menu-item--lg a { font-family: var(--g-head); font-weight: 700 !important; letter-spacing: -0.01em; }
+.greedy-nav a { transition: color 0.15s ease; }
+.greedy-nav a:hover { color: var(--g-accent) !important; }
+.site-language-switch a:focus-visible { outline-color: var(--g-accent) !important; }
+
+/* ---------- Contenedor sin barra lateral ---------- */
+#main { max-width: 1120px; padding-left: 1.25em; padding-right: 1.25em; }
+#main > .page, #main > .archive {
+  float: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.page__inner-wrap { float: none !important; width: 100% !important; }
+
+/* ---------- Encabezado de página ---------- */
+.gsm-pagehead { padding: 8px 0 26px; margin-bottom: 28px; border-bottom: 1px solid var(--g-border); }
+.gsm-pagehead .gsm-kicker { margin: 0 0 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g-accent); }
+.page__title, .gsm-pagehead h1 {
+  font-family: var(--g-head);
+  font-size: clamp(2rem, 4.2vw, 2.9rem) !important;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px !important;
+}
+.gsm-pagelead { margin: 0; max-width: 760px; font-size: 1.08rem; line-height: 1.6; color: var(--g-muted); }
+.gsm-pagemeta { margin: 8px 0 0; font-size: 0.92rem; color: var(--g-muted); }
+.gsm-pagemeta .gsm-tag { margin-right: 6px; }
+
+/* ---------- Tipografía del contenido ---------- */
+.page__content h2, .archive h2 {
+  font-family: var(--g-head);
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  border-bottom: 0 !important;
+  padding-bottom: 0;
+  margin-top: 2.2rem;
+}
+.page__content h3, .archive h3 { font-family: var(--g-head); letter-spacing: -0.005em; }
+.page__content a, .archive a { color: var(--g-accent); }
+.page__content p, .page__content li, .archive p, .archive li { line-height: 1.7; }
+
+/* Encabezados en mayúsculas de las páginas CV/Liderazgo/Investigación pasan al estilo nuevo */
+.cv-profile h2, .leadership-profile h2, .research-profile h2, .resources-profile h2, .publications-profile h2, .alz-page h2, .teaching-page h2 {
+  font-family: var(--g-head) !important;
+  font-size: 1.5rem !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ---------- Tarjetas ---------- */
+.cv-card, .leadership-card, .research-card, .resources-card, .prof-card, .publications-card, .alz-card, .dip-card, .gsm-cardlike {
+  background: var(--g-card) !important;
+  border: 1px solid var(--g-border) !important;
+  border-radius: var(--g-radius) !important;
+  padding: 1.25rem !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cv-card:hover, .leadership-card:hover, .research-card:hover, .resources-card:hover, .prof-card:hover, .publications-card:hover, .alz-card:hover, .dip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+.cv-card h3, .leadership-card h3, .research-card h3, .resources-card h3, .prof-card h3, .publications-card h3, .alz-card h3, .dip-card h3 { font-family: var(--g-head); }
+
+/* Entradas con borde lateral (CV, liderazgo, docencia) */
+.cv-entry, .leadership-role, .teaching-feature {
+  border-left: 3px solid var(--g-accent) !important;
+}
+.cv-entry .date { color: var(--g-accent); font-weight: 600; opacity: 1 !important; }
+
+/* ---------- Botones ---------- */
+.cv-button, .leadership-button, .teaching-button, .research-button, .resources-button, .prof-button, .publications-button, .btn--primary, .gsm-button {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px !important;
+  border-radius: 10px !important;
+  background: var(--g-accent) !important;
+  border: 1px solid var(--g-accent) !important;
+  color: var(--g-on-accent) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+.cv-button:hover, .leadership-button:hover, .teaching-button:hover, .research-button:hover, .resources-button:hover, .prof-button:hover, .publications-button:hover { filter: brightness(1.08); }
+.btn { border-radius: 10px; }
+
+/* Etiquetas */
+.teaching-tag, .teaching-type, .gsm-tag {
+  display: inline-block;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--g-chip);
+  padding: 0.25rem 0.7rem !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Listados de publicaciones, charlas y docencia ---------- */
+.archive .list__item .archive__item,
+.page__content .list__item .archive__item {
+  background: var(--g-card);
+  border: 1px solid var(--g-border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.list__item .archive__item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07); }
+.list__item .archive__item li { list-style: none; }
+.archive__item-title { font-family: var(--g-head); font-size: 1.05rem !important; line-height: 1.4; margin: 0 0 6px !important; }
+.archive__item-title a { color: var(--global-text-color) !important; text-decoration: none; }
+.archive__item-title a:hover { color: var(--g-accent) !important; }
+.archive__item-excerpt { color: var(--g-muted); font-size: 0.92rem; margin: 4px 0 0; }
+.archive .page__meta, .list__item .page__meta { color: var(--g-accent); font-weight: 600; font-size: 0.85rem; margin: 0 0 4px; }
+.teaching-course { border-bottom-color: var(--g-border) !important; }
+.teaching-year { font-family: var(--g-head); color: var(--g-accent); }
+
+/* Ficha individual (publicación, charla, curso) */
+.page__content .btn, .page__content a.btn { background: var(--g-accent); color: var(--g-on-accent) !important; border-radius: 10px; }
+
+/* ---------- Pie de página ---------- */
+.page__footer { border-top: 1px solid var(--g-border); background: transparent !important; }
+.gsm-footer-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.gsm-footer-links a {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--g-chip);
+  color: var(--global-text-color) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gsm-footer-links a:hover { color: var(--g-accent) !important; }
+
+/* Navegación anterior/siguiente y migas */
+.pagination--pager { border-radius: 10px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-card, .leadership-card, .research-card, .resources-card, .prof-card, .publications-card, .alz-card, .dip-card, .list__item .archive__item { transition: none !important; transform: none !important; }
+}
+.page__footer-follow { display: none; }

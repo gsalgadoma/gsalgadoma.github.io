@@ -2,7 +2,7 @@
 title: "Investigación"
 permalink: /research/
 excerpt: "Líneas de investigación, trabajos representativos y enfoques metodológicos en deglución, medicina intensiva, epidemiología clínica y salud pública."
-author_profile: true
+author_profile: false
 ---
 
 <style>
@@ -15,14 +15,14 @@ author_profile: true
 .research-card { border: 1px solid var(--global-border-color); border-radius: 6px; padding: 1rem; background: var(--global-bg-color); }
 .research-card p { margin: 0; font-size: 0.86rem; }
 .research-card .research-kicker { display: block; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.35rem; opacity: 0.75; }
-.research-work { border-left: 3px solid #2a5db0; padding: 0.25rem 0 0.25rem 0.9rem; margin-bottom: 1.1rem; }
+.research-work { border-left: 3px solid var(--g-accent); padding: 0.25rem 0 0.25rem 0.9rem; margin-bottom: 1.1rem; }
 .research-work p { margin: 0.2rem 0; }
 .research-work .venue { font-size: 0.82rem; opacity: 0.8; }
 .research-methods { columns: 2; column-gap: 2rem; }
 .research-methods li { margin-bottom: 0.35rem; }
 .research-links a { text-decoration: none; font-weight: 600; }
 .research-links a:hover { text-decoration: underline; }
-.research-button { display: inline-block; background: #2a5db0; color: #fff !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; margin: 0.25rem 0.4rem 0.25rem 0; }
+.research-button { display: inline-block; background: var(--g-accent); color: var(--g-on-accent) !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; margin: 0.25rem 0.4rem 0.25rem 0; }
 @media (max-width: 700px) { .research-methods { columns: 1; } }
 </style>
 

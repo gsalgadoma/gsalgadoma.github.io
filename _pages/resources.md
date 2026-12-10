@@ -2,7 +2,7 @@
 title: "Recursos"
 permalink: /recursos/
 excerpt: "Material académico, profesional y educativo para profesionales de la salud, estudiantes, pacientes y cuidadores."
-author_profile: true
+author_profile: false
 ---
 
 <style>
@@ -13,7 +13,7 @@ author_profile: true
 .resources-card { border: 1px solid var(--global-border-color); border-radius: 6px; padding: 1rem; background: var(--global-bg-color); }
 .resources-card h3 { font-size: 1rem; margin: 0 0 0.4rem; }
 .resources-card p { margin: 0 0 0.8rem; font-size: 0.86rem; }
-.resources-button { display: inline-block; background: #2a5db0; color: #fff !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; }
+.resources-button { display: inline-block; background: var(--g-accent); color: var(--g-on-accent) !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; }
 </style>
 
 <div class="resources-profile">

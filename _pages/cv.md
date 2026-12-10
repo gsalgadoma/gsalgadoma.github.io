@@ -3,7 +3,7 @@ layout: archive
 title: "CV"
 permalink: /cv/
 excerpt: "Trayectoria profesional y académica en fonoaudiología, epidemiología, docencia universitaria, investigación y liderazgo en salud."
-author_profile: true
+author_profile: false
 redirect_from:
   - /resume
 ---
@@ -16,10 +16,10 @@ redirect_from:
 .cv-card { border: 1px solid var(--global-border-color); border-radius: 6px; padding: 1rem; background: var(--global-bg-color); }
 .cv-card h3 { font-size: 1rem; margin: 0 0 0.35rem; }
 .cv-card p { margin: 0; font-size: 0.86rem; }
-.cv-entry { border-left: 3px solid #2a5db0; padding: 0.25rem 0 0.25rem 0.9rem; margin-bottom: 1rem; }
+.cv-entry { border-left: 3px solid var(--g-accent); padding: 0.25rem 0 0.25rem 0.9rem; margin-bottom: 1rem; }
 .cv-entry p { margin: 0.15rem 0; }
 .cv-entry .date { font-size: 0.8rem; opacity: 0.8; }
-.cv-button { display: inline-block; background: #2a5db0; color: #fff !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; margin: 0.25rem 0.4rem 0.25rem 0; }
+.cv-button { display: inline-block; background: var(--g-accent); color: var(--g-on-accent) !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; margin: 0.25rem 0.4rem 0.25rem 0; }
 .cv-dynamic h2 { margin-top: 2.2rem; }
 </style>
 

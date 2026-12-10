@@ -1,7 +1,7 @@
 ---
 title: "Recursos alumnos"
 permalink: /recursos-alumnos/
-author_profile: true
+author_profile: false
 ---
 
 Esta sección reúne materiales de apoyo para estudiantes de pregrado, posgrado y educación continua en fonoaudiología, bioestadística, epidemiología, salud pública y disciplinas afines.

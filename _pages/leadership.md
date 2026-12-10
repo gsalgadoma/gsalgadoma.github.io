@@ -2,7 +2,7 @@
 title: "Liderazgo y Vinculación"
 permalink: /leadership/
 excerpt: "Liderazgo profesional, sociedades científicas, educación continua y vinculación entre academia, clínica y sistema de salud."
-author_profile: true
+author_profile: false
 ---
 
 <style>
@@ -13,9 +13,9 @@ author_profile: true
 .leadership-card { border: 1px solid var(--global-border-color); border-radius: 6px; padding: 1rem; background: var(--global-bg-color); }
 .leadership-card h3 { font-size: 1rem; margin: 0 0 0.35rem; }
 .leadership-card p { margin: 0; font-size: 0.86rem; }
-.leadership-role { border-left: 3px solid #2a5db0; padding: 0.3rem 0 0.3rem 0.9rem; margin-bottom: 1rem; }
+.leadership-role { border-left: 3px solid var(--g-accent); padding: 0.3rem 0 0.3rem 0.9rem; margin-bottom: 1rem; }
 .leadership-role p { margin: 0.15rem 0; }
-.leadership-button { display: inline-block; background: #2a5db0; color: #fff !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; margin: 0.25rem 0.4rem 0.25rem 0; }
+.leadership-button { display: inline-block; background: var(--g-accent); color: var(--g-on-accent) !important; padding: 7px 14px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; text-decoration: none !important; margin: 0.25rem 0.4rem 0.25rem 0; }
 </style>
 
 <div class="leadership-profile">

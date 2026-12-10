@@ -1,7 +1,7 @@
 ---
 title: "Pacientes y cuidadores"
 permalink: /recursos-pacientes/
-author_profile: true
+author_profile: false
 ---
 
 Esta sección está pensada para pacientes, familias y cuidadores que buscan información clara sobre deglución, voz, vía aérea, comunicación y rehabilitación fonoaudiológica en adultos.
