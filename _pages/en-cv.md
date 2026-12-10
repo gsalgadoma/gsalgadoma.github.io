@@ -36,8 +36,10 @@ Speech-Language Pathologist with a Master's degree in Epidemiology. My career in
 
 ## Clinical and professional experience
 
-- **Instituto Nacional del Tórax (2015–April 2026):** critical care and inpatient rehabilitation; swallowing, airway care, endoscopic swallowing assessment (FEES) with Otolaryngology, and myofunctional therapy in sleep apnoea.
-- **Hospital del Salvador, Neurology Service (2014–2020):** inpatient and outpatient care in swallowing, speech and language; cognitive neurology unit and memory clinic.
+- **Instituto Nacional del Tórax, Integral Cardiopulmonary Rehabilitation Department (April 2023–April 2026):** care in ICU, intermediate and medical-surgical units; FEES with Otolaryngology; airway assessment and myofunctional therapy in sleep apnoea.
+- **Instituto Nacional del Tórax, Physical Medicine and Rehabilitation Service (June 2020–April 2023):** swallowing, airway and rehabilitation care; support to the Sleep Medicine Unit; team management.
+- **Instituto Nacional del Tórax, consultant (April 2015–June 2020):** Airway and Swallowing Team and Sleep Medicine Unit.
+- **Hospital del Salvador, Neurology Service (November 2014–June 2020):** staff speech-language pathologist (swallowing, speech and language); Cognitive Neurology and Dementia Unit (2016–2017) and Memory and Neuropsychiatry Clinic (2018–2020).
 - **LANNEC (2017–present):** cognitive assessment in dementia and primary progressive aphasia.
 - **Servicio de Salud Arauco (2010–2014):** occupational health, absence management, waiting lists and staff training.
 - **Private practice (2017–present):** assessment and intervention in speech, language, swallowing, voice and cognition.
@@ -55,6 +57,17 @@ Speech-Language Pathologist with a Master's degree in Epidemiology. My career in
 
 - First place, oral presentation, SOCHIMI Speech-Language Pathology and Occupational Therapy Congress, 2024 (swallowing assessment in adults on high-flow nasal cannula: a scoping review).
 - First place, oral presentation, SOCHIMI Speech-Language Pathology and Occupational Therapy Congress, 2020 (speech-language pathology in a high-complexity public hospital during the pandemic).
+
+## Course direction and scientific activities
+
+- SOCHIMI pre-congress course on traditional and low-cost assessment of swallowing, voice and upper airway (2024).
+- Director and co-director of pre-congress courses and meetings of the SOCHIMI DIFOTOI division (2022–2023), including an advanced course on airway complications, swallowing and breathing (2022).
+- SOCHIMI lecturer: key elements for developing your research (2021, 2022).
+- Lecturer in tracheostomy and artificial airway courses, Universidad de los Andes (2018, 2019).
+
+## Selected continuing education
+
+ECMO basic course (2023–2024); hospital management of acute aphasia (2023); lung and diaphragm ultrasound (2022); invasive and non-invasive mechanical ventilation (2021); LSVT LOUD certification (2018); ENMD method and electrical stimulation for dysphagia (2018); speech-language therapy in sleep-disordered breathing (2017).
 
 ## Skills
 

@@ -32,7 +32,7 @@ author_profile: true
 </div>
 
 <div class="leadership-role">
-  <p><strong>Past President · División de Fonoaudiología y Terapia Ocupacional Intensiva (DIFOTOI), SOCHIMI · 2021–2022</strong></p>
+  <p><strong>Presidente (2021–2022) · División de Fonoaudiología y Terapia Ocupacional Intensiva (DIFOTOI), SOCHIMI</strong></p>
   <p>Participación en el posicionamiento de ambas profesiones en cuidados críticos, rehabilitación temprana y trabajo interdisciplinario. Dirección y codirección de cursos precongreso y jornadas de la división (2022–2023).</p>
 </div>
 

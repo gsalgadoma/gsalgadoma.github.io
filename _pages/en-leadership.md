@@ -10,7 +10,7 @@ My leadership work aims to strengthen speech-language pathology, advanced profes
 ## Leadership roles
 
 - **President, Chilean Society of Swallowing and Feeding (SOCHIDA), 2025–2026:** scientific and professional development in swallowing, feeding and person-centred care.
-- **Past President, Intensive Care Speech-Language Pathology and Occupational Therapy Division (DIFOTOI), SOCHIMI, 2021–2022:** development of both professions in critical care, early rehabilitation and interdisciplinary practice.
+- **President (2021–2022), Intensive Care Speech-Language Pathology and Occupational Therapy Division (DIFOTOI), SOCHIMI:** development of both professions in critical care, early rehabilitation and interdisciplinary practice.
 - **Programme director, III Latin American Dysphagia Congress (CLAD III), 2023.**
 - **Institutional committees, Instituto Nacional del Tórax, 2025–2026:** Research Committee member and Clinical Ethics Committee secretary.
 - **Expert panels:** Chilean Ministry of Health COVID-19 rehabilitation guidelines (2021–2022) and FONASA swallowing assessment services (2021).
