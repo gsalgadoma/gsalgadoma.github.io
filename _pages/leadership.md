@@ -27,13 +27,32 @@ author_profile: true
 <h2>Roles de liderazgo</h2>
 
 <div class="leadership-role">
-  <p><strong>Presidente · Sociedad Chilena de Deglución y Alimentación (SOCHIDA)</strong></p>
+  <p><strong>Presidente · Sociedad Chilena de Deglución y Alimentación (SOCHIDA) · 2025–2026</strong></p>
   <p>Contribución al desarrollo científico y profesional en deglución, alimentación y cuidado centrado en la persona.</p>
 </div>
 
 <div class="leadership-role">
-  <p><strong>Past President · División de Fonoaudiología y Terapia Ocupacional Intensiva, SOCHIMI</strong></p>
-  <p>Participación en el posicionamiento de ambas profesiones en cuidados críticos, rehabilitación temprana y trabajo interdisciplinario.</p>
+  <p><strong>Past President · División de Fonoaudiología y Terapia Ocupacional Intensiva (DIFOTOI), SOCHIMI · 2021–2022</strong></p>
+  <p>Participación en el posicionamiento de ambas profesiones en cuidados críticos, rehabilitación temprana y trabajo interdisciplinario. Dirección y codirección de cursos precongreso y jornadas de la división (2022–2023).</p>
+</div>
+
+<div class="leadership-role">
+  <p><strong>Director del programa · III Congreso Latinoamericano de Disfagia (CLAD III) y I Congreso Chileno de Deglución y Alimentación · 2023</strong></p>
+</div>
+
+<div class="leadership-role">
+  <p><strong>Comités institucionales · Instituto Nacional del Tórax · 2025–2026</strong></p>
+  <p>Integrante del Comité de Investigación Institucional y secretario del Comité Ético Asistencial.</p>
+</div>
+
+<div class="leadership-role">
+  <p><strong>Paneles de expertos y asesorías</strong></p>
+  <p>MINSAL: Guía de Práctica Clínica de Rehabilitación COVID-19 (pregunta de deglución, 2022), Guía GES COVID (2021) y GPC con metodología GRADE en rehabilitación (2021). FONASA: canasta de prestaciones para evaluación de la deglución (2021). Revisor invitado, Revista Areté (2021).</p>
+</div>
+
+<div class="leadership-role">
+  <p><strong>Sociedades científicas</strong></p>
+  <p>SOCHIMI (desde 2017), SOCHIMES (desde 2019), SER (desde 2020) y SOCHIDA (desde 2020).</p>
 </div>
 
 <h2>Áreas de contribución</h2>

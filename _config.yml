@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Gabriel Salgado Maldonado"
 title_separator          : "-"
 name                     : &name "Gabriel Salgado Maldonado"
-description              : &description "Profesor Instructor, Escuela de Enfermería, Facultad de Enfermería y Obstetricia, Universidad de los Andes (Chile)."
+description              : &description "Fonoaudiólogo y Magíster en Epidemiología. Académico de la Universidad de los Andes y la Universidad San Sebastián (Chile)."
 url                      : https://gsalgadoma.github.io
 baseurl                  : ""
 repository               : "gsalgadoma/gsalgadoma.github.io"
@@ -25,7 +25,7 @@ author:
   avatar           : "profile.jpg"
   name             : "Gabriel Salgado Maldonado"
   pronouns         : "he/him"
-  bio              : "Profesor Instructor, Escuela de Enfermería, Facultad de Enfermería y Obstetricia, Universidad de los Andes (Chile)."
+  bio              : "Fonoaudiólogo y Magíster en Epidemiología. Académico de la Universidad de los Andes y la Universidad San Sebastián (Chile)."
   location         : "Santiago, Chile"
   employer         : "Universidad de los Andes"
   uri              : "https://gsalgadoma.github.io"

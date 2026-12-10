@@ -61,6 +61,33 @@ redirect_from:
   <p class="date">2008</p>
 </div>
 
+<h2>Postítulos</h2>
+
+<div class="cv-entry">
+  <p><strong>Diplomado en Vocología</strong> · Universidad de los Andes, Escuela de Fonoaudiología</p>
+  <p class="date">2025</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Diplomado en Docencia Universitaria</strong> · Universidad de los Andes</p>
+  <p class="date">2024</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Diplomado de Unidad de Cuidados Intensivos del Adulto</strong> (220 h) · AST-Educación</p>
+  <p class="date">2022</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Diplomado de Gestión y Calidad en Salud</strong> (200 h) · AST-Educación</p>
+  <p class="date">2022</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Trastornos Deglutorios y Disfagia: Diagnóstico y Tratamiento Interdisciplinario</strong> (320 h) · Fundación Fono, Argentina</p>
+  <p class="date">2012</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Diplomado en Neuropsicología y Neuropsiquiatría del Adulto</strong> (100 h) · Pontificia Universidad Católica de Chile / Universidad de Chile</p>
+  <p class="date">2011</p>
+</div>
+
 <h2>Experiencia académica</h2>
 
 <div class="cv-entry">
@@ -74,6 +101,11 @@ redirect_from:
   <p>Coordinación del Minor de Salud Pública y docencia en Epidemiología y Salud Pública, Fisiología, Seminario de Investigación y Bioestadística.</p>
 </div>
 <div class="cv-entry">
+  <p><strong>Profesor Hora · Universidad San Sebastián · Escuela de Fonoaudiología</strong></p>
+  <p class="date">Marzo 2026 – Presente</p>
+  <p>Cátedras de Evaluación e Intervención del Lenguaje, Habla y Comunicación del Adulto I y II, y Trastornos del Lenguaje, Habla y Comunicación del Adulto I.</p>
+</div>
+<div class="cv-entry">
   <p><strong>Director · Diplomado de Deglutología del Adulto</strong></p>
   <p class="date">Mayo 2026 – Presente</p>
   <p>Dirección académica, coordinación de actividades y docencia de posgrado.</p>
@@ -84,27 +116,47 @@ redirect_from:
   <p>Dirección académica, coordinación y docencia de posgrado.</p>
 </div>
 <div class="cv-entry">
+  <p><strong>Académico part-time · Universidad de los Andes · Escuela de Fonoaudiología</strong></p>
+  <p class="date">Agosto 2023 – Presente</p>
+  <p>Docencia en Rehabilitación Basada en la Comunidad y Salud Pública.</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Académico invitado</strong></p>
+  <p class="date">2022 – 2025</p>
+  <p>Universidad San Sebastián, Diplomado en Geriatría (2025): transición demográfica y epidemiológica, envejecimiento poblacional, gerontología y políticas públicas para personas mayores. Universidad Mayor, Magíster en Neuropsicología (2024): evaluación en síndromes afásicos. Universidad de Chile, Magíster en Neurociencia mención Neuropsicología (2022): síndromes focales del lenguaje, el caso de las afasias.</p>
+</div>
+<div class="cv-entry">
   <p><strong>Universidad Internacional SEK · Escuela de Fonoaudiología</strong></p>
   <p class="date">2014 – 2018</p>
-  <p>Docencia de pregrado en evaluación e intervención en deglución.</p>
+  <p>Cátedras de Trastornos de la Deglución e Intervención Fonoaudiológica en los Trastornos de la Deglución.</p>
 </div>
 <div class="cv-entry">
   <p><strong>Universidad del Desarrollo · Escuela de Fonoaudiología</strong></p>
   <p class="date">2006 – 2009 / Docencia clínica 2017</p>
-  <p>Ayudantías académicas y docencia clínica en formación profesional.</p>
+  <p>Ayudantías en Biofísica y Biomecánica, Física Acústica y Audiología I (2006–2009). Docente clínico en el Hospital Provincial de Curanilahue (2017): habilitación profesional, screening auditivo neonatal, visita domiciliaria y cuidados paliativos.</p>
 </div>
 
 <h2>Experiencia profesional</h2>
 
 <div class="cv-entry">
-  <p><strong>Instituto Nacional del Tórax</strong></p>
-  <p class="date">Junio 2015 – Abril 2026</p>
-  <p>Atención clínica en UCI, UPC, intermedio y médico-quirúrgico; deglución, vía aérea, FEES junto a Otorrinolaringología, medicina del sueño y rehabilitación.</p>
+  <p><strong>Fonoaudiólogo · Instituto Nacional del Tórax · Departamento de Apoyo de Rehabilitación Cardiopulmonar Integral</strong></p>
+  <p class="date">Abril 2023 – Abril 2026</p>
+  <p>Atención de pacientes en UCI, UPC, intermedio y médico-quirúrgico; evaluación instrumental de la deglución (FEES) junto a Otorrinolaringología; evaluación de vía aérea y terapia miofuncional en apnea del sueño.</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Fonoaudiólogo · Instituto Nacional del Tórax · Servicio de Medicina Física y Rehabilitación</strong></p>
+  <p class="date">Junio 2020 – Abril 2023</p>
+  <p>Atención clínica en deglución, vía aérea y rehabilitación; evaluación instrumental; apoyo a la Unidad de Medicina del Sueño; gestión de profesionales y equipos.</p>
+</div>
+<div class="cv-entry">
+  <p><strong>Fonoaudiólogo interconsultor · Instituto Nacional del Tórax · Equipo Vía Aérea y Deglución y Unidad de Medicina del Sueño</strong></p>
+  <p class="date">Abril 2015 – Junio 2020</p>
+  <p>Evaluación e intervención de pacientes con trastornos de la deglución, nasofibroscopía junto a Otorrinolaringología y terapia miofuncional en apnea del sueño.</p>
 </div>
 <div class="cv-entry">
   <p><strong>Hospital del Salvador · Servicio de Neurología</strong></p>
   <p class="date">Noviembre 2014 – Junio 2020</p>
-  <p>Atención hospitalaria y ambulatoria en deglución, habla, lenguaje y cognición; participación en unidades de neurología cognitiva y clínica de memoria.</p>
+  <p>Fonoaudiólogo titular de la Unidad de Fonoaudiología: atención hospitalaria y ambulatoria en deglución, habla y lenguaje. Unidad de Neurología Cognitiva y Demencias (2016–2017) y Clínica de Memoria y Neuropsiquiatría (2018–2020): evaluación e intervención en demencias, incluidas las atípicas, y otros trastornos cognitivos.</p>
 </div>
 <div class="cv-entry">
   <p><strong>Laboratorio de Neuropsicología y Neurociencias Clínicas (LANNEC)</strong></p>
@@ -133,9 +185,51 @@ redirect_from:
   <p class="date">Socio activo desde 2017 · Presidente División de Fonoaudiología y Terapia Ocupacional Intensiva 2021–2022</p>
 </div>
 <div class="cv-entry">
-  <p><strong>Comités y asesorías</strong></p>
-  <p>Comité de Investigación y Comité Ético Asistencial del Instituto Nacional del Tórax; paneles de expertos MINSAL y FONASA; revisión editorial invitada.</p>
+  <p><strong>Sociedad Chilena de Medicina del Sueño (SOCHIMES)</strong> · socio activo desde 2019</p>
+  <p><strong>Sociedad Chilena de Enfermedades Respiratorias (SER)</strong> · socio activo desde 2020</p>
 </div>
+
+<h2>Consultorías y asesorías</h2>
+
+<ul>
+  <li>Instituto Nacional del Tórax: integrante del Comité de Investigación Institucional (marzo 2025 – abril 2026).</li>
+  <li>Instituto Nacional del Tórax: integrante y secretario del Comité Ético Asistencial Institucional (enero 2025 – abril 2026).</li>
+  <li>MINSAL, Subsecretaría de Salud Pública: panel de expertos, Guía de Práctica Clínica de Rehabilitación COVID-19, pregunta de deglución (2022).</li>
+  <li>MINSAL, Subsecretaría de Salud Pública: panel de expertos, Guía GES COVID (2021).</li>
+  <li>MINSAL, Subsecretaría de Salud Pública: Guía de Práctica Clínica con metodología GRADE de COVID-19 en rehabilitación (2021).</li>
+  <li>FONASA: panel de expertos, canasta de prestaciones para evaluación de la deglución (2021).</li>
+  <li>Revista Areté (Colombia): revisor invitado (2021).</li>
+</ul>
+
+<h2>Premios</h2>
+
+<ul>
+  <li><strong>Primer lugar, trabajo oral</strong> · Congreso SOCHIMI, Congreso de Fonoaudiología y Terapia Ocupacional (2024): «Evaluación de la deglución en adultos conectados a cánula nasal de alto flujo. Una revisión de alcance».</li>
+  <li><strong>Primer lugar, trabajo oral</strong> · Congreso SOCHIMI, Congreso de Fonoaudiología y Terapia Ocupacional (2020): «Fonoaudiología en un hospital público de alta complejidad: experiencias en tiempos de pandemia».</li>
+</ul>
+
+<h2>Dirección de cursos y actividades científicas</h2>
+
+<ul>
+  <li>Curso precongreso SOCHIMI (2024): «Métodos tradicionales y de bajo costo para la evaluación de la deglución, voz y vía aérea superior»; clase «Implementación de laboratorio de voz y deglución en UPC».</li>
+  <li>Director del programa, III Congreso Latinoamericano de Disfagia (CLAD III) y I Congreso Chileno de Deglución y Alimentación (2023).</li>
+  <li>Director y codirector de cursos precongreso y jornadas de la División de Fonoaudiología y Terapia Ocupacional Intensiva de SOCHIMI (2022–2023), incluido el curso «Manejo avanzado en pacientes con complicaciones de vía aérea: deglución y respiración» (SOCHIMI y Universidad de los Andes, 2022).</li>
+  <li>Docente SOCHIMI: «Elementos claves para desarrollar tu investigación» (2021 y 2022).</li>
+  <li>Docente en cursos de manejo de traqueostomía y vía aérea artificial (Universidad de los Andes, 2018 y 2019) y en el Diplomado en Cuidados Intensivos de AST Educación (2019).</li>
+</ul>
+
+<h2>Formación continua seleccionada</h2>
+
+<ul>
+  <li>Curso teórico básico de ECMO, Hospital San Juan de Dios, 40 h (2023–2024).</li>
+  <li>Manejo hospitalario de la persona con afasia en etapa aguda, NeuroMav, 30 h (2023).</li>
+  <li>Introducción a la ecografía pulmonar y diafragmática, Instituto Nacional del Tórax (2022).</li>
+  <li>Ventilación mecánica invasiva y no invasiva, Red Learning, 120 h (2021).</li>
+  <li>Certificación LSVT LOUD (2018).</li>
+  <li>Certificación en método ENMD y en electroestimulación para trastornos de la deglución (2018).</li>
+  <li>Tratamiento fonoaudiológico en disturbios respiratorios del sueño, NICS, 36 h (2017).</li>
+  <li>Epidemiología en salud ocupacional para la red hospitalaria, Escuela de Salud Pública, Universidad de Chile, 40 h (2013).</li>
+</ul>
 
 <h2>Competencias</h2>
 <ul>
@@ -143,7 +237,8 @@ redirect_from:
   <li>Epidemiología clínica, análisis de datos, síntesis de evidencia y resultados en salud.</li>
   <li>Docencia universitaria, diseño de programas y formación de profesionales.</li>
   <li>Gestión sanitaria, liderazgo científico y trabajo interdisciplinario.</li>
-  <li>Herramientas: Stata, gestores bibliográficos, Rayyan, Microsoft Office; nasofibroscopía, ecografía de vía aérea y análisis acústico de voz.</li>
+  <li>Herramientas: Stata, Zotero, Mendeley, EndNote, Paperpile, Rayyan y Microsoft Office; nasofibroscopía, ecografía de vía aérea, equipos audiológicos y análisis acústico de voz.</li>
+  <li>Idiomas: español nativo; inglés básico.</li>
 </ul>
 
 <div class="cv-dynamic">
