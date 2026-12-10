@@ -55,7 +55,7 @@ html[data-theme="dark"] {
 .gsm-pagemeta .gsm-tag { margin-right: 6px; }
 
 /* ---------- Tipografía del contenido ---------- */
-.page__content h2, .archive h2 {
+.page__content h2:not(.archive__item-title), .archive h2:not(.archive__item-title) {
   font-family: var(--g-head);
   font-size: 1.5rem;
   letter-spacing: -0.01em;
@@ -68,7 +68,7 @@ html[data-theme="dark"] {
 .page__content p, .page__content li, .archive p, .archive li { line-height: 1.7; }
 
 /* Encabezados en mayúsculas de las páginas CV/Liderazgo/Investigación pasan al estilo nuevo */
-.cv-profile h2, .leadership-profile h2, .research-profile h2, .resources-profile h2, .publications-profile h2, .alz-page h2, .teaching-page h2 {
+.cv-profile h2:not(.archive__item-title), .leadership-profile h2:not(.archive__item-title), .research-profile h2:not(.archive__item-title), .resources-profile h2:not(.archive__item-title), .publications-profile h2:not(.archive__item-title), .alz-page h2:not(.archive__item-title), .teaching-page h2:not(.archive__item-title) {
   font-family: var(--g-head) !important;
   font-size: 1.5rem !important;
   text-transform: none !important;
