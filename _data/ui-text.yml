@@ -89,6 +89,8 @@ es: &DEFAULT_ES
   loading_label              : "Cargando..."
 es-ES:
   <<: *DEFAULT_ES
+es-CL:
+  <<: *DEFAULT_ES
 es-CO:
   <<: *DEFAULT_ES
 
