@@ -30,6 +30,12 @@ author_profile: true
     <a class="prof-button" href="/iopi/">Abrir calculadora →</a>
   </div>
   <div class="prof-card">
+    <span class="prof-kicker">Deglución · Músculos respiratorios · Docencia</span>
+    <h3>Calculadora EMST / IMST</h3>
+    <p>Calcula PEmáx y PImáx frente a valores de referencia, la carga semanal según el rango del equipo, la adherencia en casa y el cambio en el seguimiento. Incluye un simulador de válvula umbral y un caso ficticio.</p>
+    <a class="prof-button" href="/emst/">Abrir calculadora →</a>
+  </div>
+  <div class="prof-card">
     <span class="prof-kicker">Demencia · Comunicación · Deglución</span>
     <h3>Fonoaudiología y enfermedad de Alzheimer</h3>
     <p>Recurso basado en evidencia sobre evaluación e intervención en lenguaje, comunicación funcional y disfagia. Incluye síntesis de resultados, recomendaciones clínicas y 11 referencias comentadas.</p>
