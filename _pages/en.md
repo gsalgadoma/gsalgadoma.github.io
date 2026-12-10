@@ -22,7 +22,9 @@ My academic work at **Universidad de los Andes, Chile**, builds on experience in
 ## Current roles
 
 - President, Chilean Society of Swallowing and Feeding (SOCHIDA).
-- Instructor Professor, School of Nursing, Faculty of Nursing and Midwifery, Universidad de los Andes.
+- Assistant Professor (Extraordinary appointment), School of Speech-Language Pathology, Universidad de los Andes.
+- Instructor and Coordinator of the Public Health Minor, School of Nursing, Universidad de los Andes.
+- Lecturer, School of Speech-Language Pathology, Universidad San Sebastián.
 - Director, Diploma in Intensive Care Speech-Language Pathology, Universidad de los Andes.
 - Director, Diploma in Adult Deglutology, Universidad de los Andes.
 
