@@ -1,0 +1,29 @@
+name: Verificar sitio
+
+# Compila el sitio en cada pull request para detectar errores antes del merge
+# y deja una copia descargable del resultado (artefacto "sitio").
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Compilar con Jekyll
+        run: bundle exec jekyll build --trace
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio
+          path: _site
+          retention-days: 7
