@@ -7,11 +7,11 @@
   "display_name": "Gabriel Salgado Maldonado",
   "verified_dois_count": 10,
   "verified_works_found": 10,
-  "verified_citations": 30,
+  "verified_citations": 31,
   "open_access_count": 10,
   "missing_in_openalex_count": 0,
   "missing_in_openalex": [],
-  "updated_at": "2026-12-15T05:16:42.900044+00:00",
+  "updated_at": "2026-12-21T17:57:39.939134+00:00",
   "works": [
     {
       "id": "https://openalex.org/W7213667497",
@@ -91,7 +91,7 @@
       "publication_date": "2023-09-18",
       "type": "review",
       "doi": "https://doi.org/10.23736/s1973-9087.23.07895-4",
-      "cited_by_count": 7,
+      "cited_by_count": 8,
       "is_open_access": true,
       "oa_status": "gold",
       "source": "European Journal of Physical and Rehabilitation Medicine",
