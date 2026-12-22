@@ -169,3 +169,7 @@ html[data-theme="dark"] {
   .cv-card, .leadership-card, .research-card, .resources-card, .prof-card, .publications-card, .alz-card, .dip-card, .list__item .archive__item { transition: none !important; transform: none !important; }
 }
 .page__footer-follow { display: none; }
+
+/* Teléfonos: los enlaces y textos largos se cortan en vez de ensanchar la página */
+.page__content, .archive { overflow-wrap: anywhere; }
+.page__content table, .archive table { overflow-wrap: normal; }
