@@ -10,7 +10,7 @@ author_profile: false
 .dip-lead{font-size:1.04rem;max-width:820px;margin-bottom:.55rem}
 .dip-note{font-size:.8rem;opacity:.78;margin-bottom:1.25rem}
 .dip-toolbar{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:.65rem;margin:1.25rem 0}
-.dip-toolbar input,.dip-toolbar select{width:100%;border:1px solid var(--global-border-color);border-radius:6px;background:var(--global-bg-color);color:var(--global-text-color);padding:.62rem .7rem;font:inherit}
+.dip-toolbar input,.dip-toolbar select{box-sizing:border-box;width:100%;border:1px solid var(--global-border-color);border-radius:6px;background:var(--global-bg-color);color:var(--global-text-color);padding:.62rem .7rem;font:inherit}
 .dip-summary{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin:.6rem 0 1rem;font-size:.82rem}
 .dip-reset{border:0;background:none;color:var(--g-accent);padding:0;font:inherit;font-weight:700;cursor:pointer}
 .dip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.9rem}
